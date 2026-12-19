@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PGHMsoc | PRO GAMING HUB Social",
+  "short_name": "PGHMsoc",
+  "description": "Tu estudio móvil para creadores.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100b18",
+  "theme_color": "#a855f7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
