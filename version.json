@@ -1,12 +1,10 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "name": "PGH Mobile",
   "release_date": "2026-12-19",
   "notes": [
-    "BIG UPDATE 2.0: Dashboard gamer con progreso, niveles y XP",
-    "Perfil personalizable, biblioteca ampliada y Game Stats",
-    "Misiones, recompensas, monedas y colección de logros",
-    "PGH News, reproductor de audio local y temas de color",
-    "PGH Update Center y mejoras de experiencia móvil"
+    "BIG UPDATE 2.1: navegación por solapas con iconos y secciones separadas",
+    "Inicio reúne bienvenida, noticias y comprobador de actualizaciones",
+    "Configuración ampliada: nombre de la app, tema y preferencias"
   ]
 }
