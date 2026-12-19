@@ -74,3 +74,6 @@
 .pgh-empty-favorites{font-size:10px;color:#888;padding:8px 0}
 .pgh-community-note{margin-top:18px;border-top:1px solid #ffffff12;padding-top:12px}
 @media(max-width:360px){.pgh-tab-nav button small{font-size:6px}.pgh-community-actions{grid-template-columns:1fr}}
+
+/* PGHMsoc Creator Studio */
+.pgh-creator-item{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid #ffffff12}.pgh-creator-item>div{flex:1;min-width:0}.pgh-creator-item b,.pgh-creator-item small{display:block}.pgh-creator-item b{font-size:11px}.pgh-creator-item small{font-size:9px;color:var(--pgh-accent);margin-top:4px}.pgh-creator-item p{font-size:10px;color:#aaa;white-space:pre-wrap;margin:6px 0 0}.pgh-creator-item button{border:0;border-radius:8px;background:#302027;color:#ff8790;padding:6px 10px}
