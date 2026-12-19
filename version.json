@@ -1,11 +1,10 @@
 {
-  "version": "2.2.0",
-  "name": "PGH Mobile",
+  "version": "3.0.0",
+  "name": "PGHMcla",
   "release_date": "2026-12-19",
   "notes": [
-    "BIG UPDATE 2.2: nuevo Explorador de Canales en YouTube y TikTok",
-    "Buscador de creadores con accesos directos a resultados de ambas plataformas",
-    "Categorías gamer y sistema local de canales favoritos",
-    "Los favoritos se guardan en el dispositivo y se pueden quitar cuando quieras"
+    "PGHM se convierte en una familia de ediciones independientes.",
+    "PGHMcla Classic conserva la experiencia gamer completa.",
+    "PGHMsoc Creator Studio y PGHMsol Soldier se incorporan como PWAs instalables independientes."
   ]
 }
