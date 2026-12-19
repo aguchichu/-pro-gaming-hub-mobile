@@ -1,10 +1,12 @@
 {
-  "version": "3.0.0",
-  "name": "PGHMcla",
+  "version": "3.1.0",
+  "name": "PRO GAMING HUB Mobile Editions",
   "release_date": "2026-12-19",
   "notes": [
-    "PGHM se convierte en una familia de ediciones independientes.",
-    "PGHMcla Classic conserva la experiencia gamer completa.",
-    "PGHMsoc Creator Studio y PGHMsol Soldier se incorporan como PWAs instalables independientes."
+    "Las tres ediciones ahora comparten la experiencia completa de PGHM.",
+    "PGHMcla Classic: edición gamer original completa.",
+    "PGHMsoc Social: experiencia PGHM completa más Creator Studio y tema violeta.",
+    "PGHMsol Soldier: experiencia PGHM completa con interfaz ligera y tema verde.",
+    "Progreso, perfil, biblioteca, noticias, música, Game Turbo, comunidad y ajustes independientes por edición."
   ]
 }
