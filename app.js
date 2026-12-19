@@ -10,58 +10,88 @@ const installLabel=document.getElementById('installLabel');
 const installIcon=document.getElementById('installIcon');
 let swRegistration=null;
 let updateAvailable=false;
-let reloadingForUpdate=false;
-function isInstalledMode(){return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true}
+let isReloading=false;
+function isInstalledMode(){
+ return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone===true;
+}
 function refreshInstallControl(){
  const installed=isInstalledMode();
- installLabel.textContent=installed?(updateAvailable?'Actualizar ahora':'Buscar actualización'):'Instalar';
+ installLabel.textContent=installed?(updateAvailable?'Actualizar':'Buscar actualización'):'Instalar';
  installIcon.textContent=installed?'↻':'＋';
 }
-function showUpdateReady(){updateAvailable=true;refreshInstallControl();notify('¡Hay una actualización de PGH disponible!')}
-function activateWaitingWorker(){
- if(swRegistration && swRegistration.waiting){swRegistration.waiting.postMessage({type:'SKIP_WAITING'});return true}
- return false;
+function notifyUpdateReady(){
+ updateAvailable=true;
+ refreshInstallControl();
+ notify('Actualización de PGH lista. Aplicando cambios…');
+ if(swRegistration && swRegistration.waiting) swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
 }
 installButton.addEventListener('click',async()=>{
  if(isInstalledMode()){
-  installLabel.textContent='Buscando...';
+  installLabel.textContent='Comprobando…';
   try{
-   if(swRegistration){await swRegistration.update();if(swRegistration.waiting){activateWaitingWorker();return}}
-   if(updateAvailable && activateWaitingWorker())return;
-   refreshInstallControl();notify('PGH ya está actualizado.');
-  }catch(error){refreshInstallControl();notify('No se pudo comprobar la actualización. Revisá tu conexión.')}
+   if(swRegistration){
+    await swRegistration.update();
+    if(swRegistration.waiting){swRegistration.waiting.postMessage({type:'SKIP_WAITING'});return;}
+   }
+   updateAvailable=false;
+   refreshInstallControl();
+   notify('PGH está actualizado.');
+  }catch(error){refreshInstallControl();notify('No se pudo comprobar. Revisá tu conexión.');}
   return;
  }
  if(installPrompt){
-  installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;
- }else{notify('En Chrome: menú ⋮ → Instalar aplicación o Añadir a pantalla de inicio.')}
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt=null;
+ }else{
+  notify('Para instalar: menú ⋮ de Chrome → Instalar aplicación.');
+ }
 });
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;refreshInstallControl()});
-window.addEventListener('appinstalled',()=>{refreshInstallControl();notify('¡PGH Mobile se instaló correctamente!')});
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ installPrompt=event;
+ refreshInstallControl();
+});
+window.addEventListener('appinstalled',()=>{
+ refreshInstallControl();
+ notify('¡PGH Mobile instalado!');
+});
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  window.addEventListener('load',async()=>{
   try{
-   swRegistration=await navigator.serviceWorker.register('./sw.js');
-   await swRegistration.update();
-   if(swRegistration.waiting)showUpdateReady();
-   swRegistration.addEventListener('updatefound',()=>{
-    const worker=swRegistration.installing;
-    if(worker)worker.addEventListener('statechange',()=>{
-     if(worker.state==='installed' && navigator.serviceWorker.controller)showUpdateReady();
-    });
-   });
+   swRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
    navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(reloadingForUpdate)return;
-    reloadingForUpdate=true;
+    if(isReloading)return;
+    isReloading=true;
     window.location.reload();
    });
-  }catch(error){console.warn('PGH update check failed',error)}
+   swRegistration.addEventListener('updatefound',()=>{
+    const worker=swRegistration.installing;
+    if(!worker)return;
+    worker.addEventListener('statechange',()=>{
+     if(worker.state==='installed' && navigator.serviceWorker.controller){
+      updateAvailable=true;
+      refreshInstallControl();
+      if(swRegistration.waiting)swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+     }
+    });
+   });
+   await swRegistration.update();
+   if(swRegistration.waiting){
+    updateAvailable=true;
+    refreshInstallControl();
+    swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+   }
+  }catch(error){console.warn('PGH automatic update check failed',error);}
  });
  document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible' && swRegistration)swRegistration.update().catch(()=>{});
+  if(document.visibilityState==='visible' && swRegistration){
+   swRegistration.update().catch(error=>console.warn('PGH update check failed',error));
+  }
  });
 }
-window.matchMedia('(display-mode: standalone)').addEventListener?.('change',refreshInstallControl);
 refreshInstallControl();
 
  
