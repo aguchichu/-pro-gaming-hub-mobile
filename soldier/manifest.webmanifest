@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PGHMsol | PRO GAMING HUB Soldier",
+  "short_name": "PGHMsol",
+  "description": "Edición ligera para jugar en móviles modestos.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c120e",
+  "theme_color": "#263c2b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
