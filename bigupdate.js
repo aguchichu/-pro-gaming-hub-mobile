@@ -93,7 +93,8 @@
    groups[key].forEach(selector=>{const node=main.querySelector(selector);if(node)page.appendChild(node);});
    main.appendChild(page);
   });
-  const oldQuick=main.querySelector('.pgh-quick-grid');if(oldQuick)oldQuick.remove();
+  main.querySelectorAll('.pgh-quick-grid').forEach(n=>{const section=n.closest('.section');if(section&&!section.id)section.remove();else n.remove();});
+  main.querySelectorAll('.tools-panel').forEach(n=>pages.settings.appendChild(n));
   const nav=document.createElement('nav');nav.id='pghTabNav';nav.className='pgh-tab-nav';nav.setAttribute('aria-label','Secciones PGH');
   nav.innerHTML=Object.keys(labels).map(key=>'<button type="button" data-tab="'+key+'" class="'+(key==='home'?'active':'')+'"><span>'+labels[key][0]+'</span><small>'+labels[key][1]+'</small></button>').join('');
   main.parentNode.insertBefore(nav,main);
