@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Compile PGHMcla APK
+    name: Compile PGHM Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -41,6 +41,9 @@ jobs:
 
       - name: Sync PGHM into Android
         run: npx cap sync android
+
+      - name: Apply official PGHM launcher icon
+        run: node scripts/set-android-icon.mjs
 
       - name: Build debug APK
         working-directory: android
