@@ -76,3 +76,8 @@
 .loading-caption b{color:#fff;font-variant-numeric:tabular-nums}
 .loading-footer{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));color:#555560;font-size:8px;font-weight:700;letter-spacing:2px}
 @media(prefers-reduced-motion:reduce){.loading-screen,.loading-blocks i{transition:none}}
+
+
+/* PGH 2.0 shared accent integration */
+.primary{background:var(--pgh-accent);}
+.status b{color:var(--pgh-accent);}
