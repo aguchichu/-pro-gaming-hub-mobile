@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "PRO GAMING HUB Mobile",
-  "short_name": "PGH Mobile",
-  "description": "Tu centro gamer, en tu bolsillo.",
+  "name": "PGHMcla | PRO GAMING HUB Classic",
+  "short_name": "PGHMcla",
+  "description": "La edición gamer completa de PRO GAMING HUB.",
   "lang": "es-AR",
   "start_url": "./",
   "scope": "./",
@@ -11,6 +11,11 @@
   "theme_color": "#0b0b0f",
   "orientation": "portrait",
   "icons": [
-    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
