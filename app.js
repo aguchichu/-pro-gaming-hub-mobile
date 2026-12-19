@@ -1,3 +1,30 @@
+// PGH STARTUP SCREEN
+(function(){
+ const screen=document.getElementById('loadingScreen');
+ if(!screen)return;
+ const blocks=[...document.querySelectorAll('#loadingBlocks i')];
+ const label=document.getElementById('loadingText');
+ const percent=document.getElementById('loadingPercent');
+ let timers=[];
+ function paint(value,message){
+  const count=Math.round(value/12.5);
+  blocks.forEach((block,index)=>block.classList.toggle('filled',index<count));
+  percent.textContent=String(value).padStart(2,'0')+'%';
+  label.textContent=message;
+ }
+ paint(8,'INICIANDO PGH...');
+ timers.push(setTimeout(()=>paint(28,'CARGANDO INTERFAZ...'),140));
+ timers.push(setTimeout(()=>paint(52,'PREPARANDO TU HUB...'),320));
+ timers.push(setTimeout(()=>paint(76,'CONECTANDO SISTEMAS...'),520));
+ function finish(){
+  timers.forEach(clearTimeout);
+  paint(100,'¡TODO LISTO!');
+  setTimeout(()=>{screen.classList.add('loading-hidden');setTimeout(()=>screen.remove(),550)},380);
+ }
+ if(document.readyState==='complete')finish();
+ else window.addEventListener('load',finish,{once:true});
+})();
+
 const toast = document.getElementById('toast');
 let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
@@ -5,7 +32,7 @@ document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('cl
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
 // PGH AUTO UPDATE SYSTEM
-const APP_VERSION='1.01';
+const APP_VERSION='1.02';
 let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
