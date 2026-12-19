@@ -16,8 +16,9 @@ await mkdir(output, { recursive: true });
 
 async function copyDirectory(source, destination) {
   for (const entry of await readdir(source, { withFileTypes: true })) {
-    if (entry.isDirectory() && excludedDirectories.has(entry.name)) continue;
-    if (entry.isFile() && excludedFiles.has(entry.name)) continue;
+    const atRoot = source === root;
+    if (atRoot && entry.isDirectory() && excludedDirectories.has(entry.name)) continue;
+    if (atRoot && entry.isFile() && excludedFiles.has(entry.name)) continue;
 
     const from = path.join(source, entry.name);
     const to = path.join(destination, entry.name);
