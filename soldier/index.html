@@ -1,5 +1,162 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c120e"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>PGHMsol | Soldier</title><style>
-:root{color-scheme:dark;--bg:#0c120e;--panel:#151f18;--line:#304635;--accent:#a4d3a5;--muted:#a3b3a5}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#17291c,var(--bg) 42%);color:#eff8ef;font:14px system-ui,sans-serif}.wrap{max-width:680px;margin:auto;padding:17px 15px 60px}.top{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:43px;height:43px;border-radius:12px;background:#29432e;border:1px solid var(--accent);display:grid;place-items:center;font-size:23px}.tag{font-size:9px;color:var(--accent);font-weight:900;letter-spacing:2px}.hero{padding:28px 0 20px}.hero h1{font-size:clamp(34px,10vw,48px);line-height:1;margin:10px 0}.hero h1 span{color:var(--accent)}.muted{font-size:12px;line-height:1.5;color:var(--muted)}.panel{background:#151f18;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.panel h2{font-size:15px;margin:0 0 12px}.timer{text-align:center;padding:20px 0}.clock{font-size:clamp(48px,14vw,72px);font-weight:900;letter-spacing:2px;color:var(--accent);font-variant-numeric:tabular-nums}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.btn,button{border:1px solid #527356;border-radius:9px;padding:11px 13px;background:#29432e;color:#f2fff2;font-weight:800;font-size:11px;cursor:pointer}.secondary{background:#111a13;border-color:var(--line)}.presets{display:flex;gap:7px;justify-content:center;margin:12px 0}.presets button.active{background:var(--accent);color:#102012}.check{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid #ffffff12;font-size:12px}.check input{accent-color:var(--accent);width:18px;height:18px;margin:0}.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.links a{text-decoration:none;text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px 8px;color:#eff8ef;background:#1c2a20;font-size:12px;font-weight:800}.note{font-size:10px;color:#8fa392;line-height:1.5}.foot{text-align:center;color:#7e9482;font-size:9px;margin:22px 0}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body><div class="wrap"><header class="top"><div class="brand"><div class="logo">🪖</div><div>PGHMsol<div class="tag">LIGHT TACTICAL EDITION</div></div></div><span class="tag">LOW-END READY</span></header><section class="hero"><div class="tag">MENOS PESO. MÁS CONTROL.</div><h1>GAME<br><span>READY.</span></h1><p class="muted">Una edición compacta para organizar tus sesiones en celulares modestos. Sin animaciones pesadas ni fondos enormes.</p></section><section class="panel timer"><h2>⏱️ TEMPORIZADOR DE SESIÓN</h2><div class="clock" id="clock">25:00</div><div class="presets"><button class="active" data-min="25">25 MIN</button><button class="secondary" data-min="45">45 MIN</button><button class="secondary" data-min="60">60 MIN</button></div><div class="row"><button id="start">INICIAR</button><button id="reset" class="secondary">REINICIAR</button></div><p class="note" id="state">LISTO PARA JUGAR</p></section><section class="panel"><h2>🎮 ACCESOS RÁPIDOS</h2><div class="links"><a href="https://www.roblox.com/" target="_blank" rel="noopener">ROBLOX ↗</a><a href="https://www.minecraft.net/" target="_blank" rel="noopener">MINECRAFT ↗</a><a href="https://www.fortnite.com/" target="_blank" rel="noopener">FORTNITE ↗</a><a href="https://www.youtube.com/" target="_blank" rel="noopener">YOUTUBE ↗</a></div></section><section class="panel"><h2>🪖 CHECKLIST DE DESPLIEGUE</h2><label class="check"><input type="checkbox"> Revisar conexión antes de jugar</label><label class="check"><input type="checkbox"> Activar No molestar si lo necesitás</label><label class="check"><input type="checkbox"> Cerrar tareas que no estés usando</label><label class="check"><input type="checkbox"> Revisar batería y espacio disponible</label></section><section class="panel"><h2>⚙️ PERFIL DE BAJO CONSUMO</h2><p class="muted">PGHMsol usa una interfaz estática, sin fuentes externas, animaciones continuas ni paneles pesados. Podés instalarla y usar sus herramientas sin conexión después de la primera carga.</p><p class="note">Importante: una web app no puede liberar RAM, cambiar FPS ni controlar la temperatura del teléfono. PGHMsol evita añadir carga innecesaria, pero no modifica el sistema Android.</p></section><p class="foot">PGHMsol · BUILT FOR EVERY DEVICE</p></div><script>
-let total=1500,left=total,timer=null;const clock=document.getElementById('clock'),state=document.getElementById('state');function paint(){clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{clearInterval(timer);timer=null;total=left=Number(b.dataset.min)*60;document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('start').textContent='INICIAR';state.textContent='SESIÓN CONFIGURADA';paint()});document.getElementById('start').onclick=()=>{if(timer){clearInterval(timer);timer=null;document.getElementById('start').textContent='CONTINUAR';state.textContent='PAUSADO';return}if(left<=0)left=total;timer=setInterval(()=>{left--;paint();if(left<=0){clearInterval(timer);timer=null;state.textContent='SESIÓN COMPLETADA';document.getElementById('start').textContent='INICIAR DE NUEVO';}},1000);document.getElementById('start').textContent='PAUSAR';state.textContent='SESIÓN EN CURSO'};document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;left=total;paint();document.getElementById('start').textContent='INICIAR';state.textContent='LISTO PARA JUGAR'};paint();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="PRO GAMING HUB Mobile">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../bigupdate.css?v=3">
+  <title>PGHMsol | PRO GAMING HUB Soldier</title>
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+    <div class="loading-content">
+      <div class="loading-mark">PGH</div>
+      <h1>PRO GAMING <span>HUB</span></h1>
+      <p class="loading-subtitle">MOBILE GAMING PLATFORM</p>
+      <div class="loading-blocks" id="loadingBlocks" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="loading-caption"><span id="loadingText">INICIANDO PGH...</span><b id="loadingPercent">08%</b></div>
+    </div>
+    <div class="loading-footer">POWERED BY PRO GAMING HUB</div>
+  </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PRO GAMING HUB inicio"><span class="brand-mark">🪖</span><span>PGHMsol <b>SOLDIER</b><small>LIGHT EDITION</small></span></a>
+      <button class="avatar" id="profileButton" aria-label="Perfil">AG</button>
+    </header>
+    <main>
+      <section class="welcome">
+        <p class="eyebrow">TU CENTRO GAMER</p>
+        <h1>Todo tu mundo<br><span>gamer, en tu bolsillo.</span></h1>
+        <p class="muted">La experiencia PGH esencial, optimizada para equipos modestos y conexiones limitadas.</p>
+        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile <b>v3.1.0</b></span></div>
+      </section>
+      <section class="stats" aria-label="Estadísticas del perfil">
+        <article><span class="stat-icon">⚡</span><div><strong id="statXP">0 XP</strong><small>Experiencia</small></div></article>
+        <article><span class="stat-icon">🪙</span><div><strong id="statCoins">0</strong><small>Monedas</small></div></article>
+        <article><span class="stat-icon">🏆</span><div><strong id="statAchievements">0</strong><small>Logros</small></div></article>
+      </section>
+      <section class="pgh-v2-hero pgh-section-anchor" id="pghDashboard">
+        <div class="pgh-v2-top"><span class="pgh-v2-kicker">PLAYER DASHBOARD · BIG UPDATE</span><span class="pgh-level-pill" id="heroLevel">NIVEL 1</span></div>
+        <h2>Bienvenido a <span>PGH 2.0</span></h2>
+        <p>Tu progreso gamer, tus juegos y tus recompensas en un solo lugar.</p>
+        <div class="pgh-progress"><i id="heroProgress"></i></div>
+        <div class="pgh-progress-meta"><span id="heroProgressText">0% hacia nivel 2</span><b><span id="heroXP">0 XP</span> · 🪙 <span id="heroCoins">0</span></b></div>
+      </section>
+      <div class="pgh-quick-grid">
+        <a class="pgh-quick-card" href="#missions"><span>🎯</span><b>Misiones</b><small>Completá desafíos</small></a>
+        <a class="pgh-quick-card" href="#profile"><span>👤</span><b>Mi perfil</b><small>Tu identidad gamer</small></a>
+        <a class="pgh-quick-card" href="#achievements"><span>🏆</span><b>Logros</b><small>Desbloqueá insignias</small></a>
+        <a class="pgh-quick-card" href="#updateCenter"><span>🔄</span><b>Updates</b><small>Centro de versiones</small></a>
+      </div>
+      <section class="section" id="games">
+        <div class="section-heading"><div><p class="eyebrow">TU BIBLIOTECA</p><h2>Mis juegos</h2></div><span class="count">04 JUEGOS</span></div>
+        <div class="game-grid">
+          <button class="game-card" data-game="Roblox"><span class="game-art roblox">R</span><span><b>Roblox</b><small>Experiencias y utilidades</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Minecraft Java"><span class="game-art java">▦</span><span><b>Minecraft Java</b><small>Mods y rendimiento</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Minecraft Bedrock"><span class="game-art bedrock">◆</span><span><b>Minecraft Bedrock</b><small>Complementos y ajustes</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Fortnite"><span class="game-art fortnite">F</span><span><b>Fortnite</b><small>Centro de herramientas</small></span><span class="arrow">↗</span></button>
+        </div>
+      </section>
+      <section class="section turbo-panel" id="gameTurbo">
+        <div class="section-heading"><div><p class="eyebrow">MODO DE JUEGO</p><h2>⚡ Game Turbo</h2></div><span class="turbo-live">PGH TURBO</span></div>
+        <p class="turbo-intro">Prepará tu sesión y mantené el control mientras jugás.</p>
+        <div class="turbo-label">¿QUÉ VAS A JUGAR?</div>
+        <div class="turbo-games">
+          <button class="turbo-game selected" data-turbo-game="Roblox">◈ Roblox</button>
+          <button class="turbo-game" data-turbo-game="Minecraft Bedrock">◆ Minecraft</button>
+          <button class="turbo-game" data-turbo-game="Fortnite">✦ Fortnite</button>
+        </div>
+        <div class="turbo-timer-card">
+          <div class="turbo-timer-top"><span>TIEMPO DE SESIÓN</span><span id="turboState">LISTO</span></div>
+          <strong id="turboClock" aria-live="off">25:00</strong>
+          <div class="turbo-presets"><button class="turbo-preset selected" data-minutes="25">25 min</button><button class="turbo-preset" data-minutes="45">45 min</button><button class="turbo-preset" data-minutes="60">60 min</button></div>
+          <div class="turbo-actions"><button class="primary" id="turboStart">Iniciar sesión</button><button class="turbo-reset" id="turboReset">Reiniciar</button></div>
+        </div>
+        <button class="wake-button" id="wakeButton"><span>☀️</span><span><b id="wakeTitle">Mantener pantalla encendida</b><small id="wakeStatus">Desactivado · mientras PGH esté abierto</small></span><span class="wake-switch" id="wakeSwitch">OFF</span></button>
+        <div class="turbo-label checklist-title">PREPARACIÓN RÁPIDA</div>
+        <label class="turbo-check"><input type="checkbox"> <span>Activar No molestar desde los ajustes del celular</span></label>
+        <label class="turbo-check"><input type="checkbox"> <span>Comprobar que la conexión sea estable</span></label>
+        <label class="turbo-check"><input type="checkbox"> <span>Cerrar descargas o tareas que no necesites</span></label>
+        <p class="turbo-note">PGH no modifica los FPS, la RAM ni la temperatura del dispositivo. Estas herramientas ayudan a organizar tu sesión.</p>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="missions">
+        <div class="pgh-panel-head"><div><p class="eyebrow">DESAFÍOS PGH</p><h3>🎯 Misiones</h3></div><small id="missionCount">0/4</small></div>
+        <div class="pgh-mission" data-mission-row><span>🚀</span><div><b>Entrá a PGH</b><small>Abriste la plataforma · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-open">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>🎮</span><div><b>Explorá tu biblioteca</b><small>Revisá tus juegos favoritos · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-library">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>👤</span><div><b>Personalizá tu perfil</b><small>Elegí tu identidad gamer · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-profile">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>⚡</span><div><b>Prepará una sesión</b><small>Usá Game Turbo · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-session">RECLAMAR</button></div>
+        <button class="pgh-action" id="dailyButton" style="width:100%;margin-top:12px">RECLAMAR +50 XP / +25 🪙</button>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="profile">
+        <div class="pgh-panel-head"><div><p class="eyebrow">IDENTIDAD DIGITAL</p><h3>👤 Perfil Gamer</h3></div><span class="pgh-online-pill" id="onlineStatus">CONECTADO</span></div>
+        <div class="pgh-profile-row"><div class="pgh-profile-avatar" id="profileAvatar">AG</div><div><b id="profileName">Aguchichu</b><small id="profileTag">PRO PLAYER</small></div></div>
+        <form class="pgh-form" id="profileForm"><input id="nameInput" maxlength="20" placeholder="Tu nombre gamer" aria-label="Nombre gamer"><input id="tagInput" maxlength="24" placeholder="Tu título" aria-label="Título gamer"><button class="pgh-action">GUARDAR PERFIL</button></form>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="achievements">
+        <div class="pgh-panel-head"><div><p class="eyebrow">COLECCIÓN</p><h3>🏆 Logros e insignias</h3></div></div>
+        <div id="achievementList"></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="libraryManager">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU COLECCIÓN</p><h3>🎮 Biblioteca personal</h3></div><small id="gameCount">04 JUEGOS</small></div>
+        <div id="customGames"></div>
+        <form class="pgh-form" id="addGameForm" style="margin-top:12px"><input class="pgh-input" id="newGameInput" maxlength="28" placeholder="Nombre de otro juego..." aria-label="Nuevo juego"><button class="pgh-action">＋ AGREGAR JUEGO</button></form>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="pghStats">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU ACTIVIDAD</p><h3>📊 Game Stats</h3></div></div>
+        <div class="pgh-status-line"><span>Tiempo en PGH</span><b id="statPlayed">0 min</b></div>
+        <div class="pgh-status-line"><span>Nivel actual</span><b id="statLevel">1</b></div>
+        <div class="pgh-status-line"><span>Sesiones registradas</span><b id="statSessions">0</b></div>
+        <p class="muted" style="font-size:9px">El tiempo registra minutos con PGH abierto y visible en esta instalación.</p>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="news">
+        <div class="pgh-panel-head"><div><p class="eyebrow">CENTRO DE NOVEDADES</p><h3>📰 PGH News</h3></div><small id="newsCount">3 NOVEDADES</small></div>
+        <div id="newsFeed"></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="music">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU AMBIENTE</p><h3>🎵 PGH Music</h3></div></div>
+        <p class="muted" style="font-size:10px">Reproducí archivos de audio guardados en tu dispositivo. PGH no incluye música protegida ni transmite audio desde internet.</p>
+        <p id="musicName" style="font-size:10px;color:#ddd">Ningún archivo seleccionado</p>
+        <div class="pgh-music-controls"><label>Elegir audio <input type="file" id="musicFile" accept="audio/*"></label><button class="pgh-action" id="musicPlay">Reproducir</button></div>
+        <audio id="musicAudio" controls style="width:100%;margin-top:12px"></audio>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="settings">
+        <div class="pgh-panel-head"><div><p class="eyebrow">A TU MANERA</p><h3>🎨 Personalización</h3></div></div>
+        <p class="muted" style="font-size:10px">Elegí el color de acento de tu PGH.</p>
+        <div class="pgh-theme-row"><button data-theme="red"><i class="pgh-theme-dot" style="--dot:#ef4654"></i>Rojo PGH</button><button data-theme="green"><i class="pgh-theme-dot" style="--dot:#39df83"></i>Verde</button><button data-theme="purple"><i class="pgh-theme-dot" style="--dot:#a78bfa"></i>Violeta</button><button data-theme="blue"><i class="pgh-theme-dot" style="--dot:#54a8ff"></i>Azul</button></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="updateCenter">
+        <div class="pgh-panel-head"><div><p class="eyebrow">SISTEMA Y VERSIONES</p><h3>🔄 PGH Update Center</h3></div><span class="pgh-online-pill">PGH CORE</span></div>
+        <div class="pgh-status-line"><span>Versión instalada</span><b id="updateVersion">v2.0.0</b></div>
+        <p id="updateLatest" class="muted" style="font-size:10px">Consultá la última versión publicada.</p>
+        <ul class="pgh-release-note" id="updateNotes"><li>BIG UPDATE 2.0</li></ul>
+        <button class="pgh-action" id="updateCheck" style="width:100%">BUSCAR ACTUALIZACIONES</button>
+      </section>
+      <section class="section pgh-panel">
+        <div class="pgh-panel-head"><div><p class="eyebrow">ACCESO RÁPIDO</p><h3>🧭 Más de PGH</h3></div></div>
+        <div class="pgh-quick-grid">
+          <a class="pgh-quick-card" href="#pghDashboard">⌂<b>Inicio</b><small>Dashboard</small></a>
+          <a class="pgh-quick-card" href="#pghStats">📊<b>Estadísticas</b><small>Tu actividad</small></a>
+          <a class="pgh-quick-card" href="#news">📰<b>Novedades</b><small>PGH News</small></a>
+          <a class="pgh-quick-card" href="#settings">⚙️<b>Ajustes</b><small>Personalizá</small></a>
+        </div>
+      </section>
+      <section class="section tools-panel">
+        <div class="section-heading"><div><p class="eyebrow">PRÓXIMAMENTE</p><h2>Tu espacio PGH</h2></div></div>
+        <div class="feature-row"><span class="feature-icon">👤</span><div><b>Cuenta PGH</b><small>Inicio de sesión y perfil sincronizado en preparación.</small></div><span class="tag">EN CAMINO</span></div>
+        <div class="feature-row"><span class="feature-icon">🧰</span><div><b>Herramientas gamer</b><small>Accesos y utilidades adaptados al móvil.</small></div><span class="tag">EN CAMINO</span></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#missions"><span>🎯</span>Misiones</a><button id="installButton"><span id="installIcon">＋</span><span id="installLabel">Instalar</span></button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js?v=9"></script>
+  <script>window.PGH_APP_VERSION="3.1.0";</script>
+  <script src="../bigupdate.js?v=3"></script>
+</body>
+</html>
