@@ -5,7 +5,10 @@
  const blocks=[...document.querySelectorAll('#loadingBlocks i')];
  const label=document.getElementById('loadingText');
  const percent=document.getElementById('loadingPercent');
+ const startedAt=Date.now();
+ const MIN_DURATION=2200;
  let timers=[];
+ let loaded=false;
  function paint(value,message){
   const count=Math.round(value/12.5);
   blocks.forEach((block,index)=>block.classList.toggle('filled',index<count));
@@ -13,13 +16,18 @@
   label.textContent=message;
  }
  paint(8,'INICIANDO PGH...');
- timers.push(setTimeout(()=>paint(28,'CARGANDO INTERFAZ...'),140));
- timers.push(setTimeout(()=>paint(52,'PREPARANDO TU HUB...'),320));
- timers.push(setTimeout(()=>paint(76,'CONECTANDO SISTEMAS...'),520));
+ timers.push(setTimeout(()=>paint(22,'CARGANDO INTERFAZ...'),400));
+ timers.push(setTimeout(()=>paint(38,'PREPARANDO TU HUB...'),800));
+ timers.push(setTimeout(()=>paint(55,'CONECTANDO SISTEMAS...'),1200));
+ timers.push(setTimeout(()=>paint(74,'INICIANDO MOTORES...'),1600));
  function finish(){
-  timers.forEach(clearTimeout);
-  paint(100,'¡TODO LISTO!');
-  setTimeout(()=>{screen.classList.add('loading-hidden');setTimeout(()=>screen.remove(),550)},380);
+  if(loaded)return;
+  loaded=true;
+  const remaining=Math.max(0,MIN_DURATION-(Date.now()-startedAt));
+  setTimeout(()=>{
+   paint(100,'¡TODO LISTO!');
+   setTimeout(()=>{screen.classList.add('loading-hidden');setTimeout(()=>screen.remove(),550)},450);
+  },remaining);
  }
  if(document.readyState==='complete')finish();
  else window.addEventListener('load',finish,{once:true});
@@ -32,7 +40,7 @@ document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('cl
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
 // PGH AUTO UPDATE SYSTEM
-const APP_VERSION='1.02';
+const APP_VERSION='1.03';
 let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
