@@ -40,7 +40,7 @@ document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('cl
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
 // PGH AUTO UPDATE SYSTEM
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.1.0';
 let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
@@ -64,7 +64,7 @@ function applyWaitingUpdate(){
 }
 async function checkPGHVersion(){
  try{
-  const response=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});
+  const response=await fetch((location.pathname.includes('/social/')||location.pathname.includes('/soldier/')?'../':'./')+'version.json?check='+Date.now(),{cache:'no-store'});
   if(!response.ok)return;
   const remote=await response.json();
   if(remote.version && remote.version!==APP_VERSION){
