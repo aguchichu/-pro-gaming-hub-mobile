@@ -7,10 +7,22 @@
   <meta name="description" content="PRO GAMING HUB Mobile">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <title>PRO GAMING HUB</title>
 </head>
 <body>
+  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+    <div class="loading-content">
+      <div class="loading-mark">PGH</div>
+      <h1>PRO GAMING <span>HUB</span></h1>
+      <p class="loading-subtitle">MOBILE GAMING PLATFORM</p>
+      <div class="loading-blocks" id="loadingBlocks" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="loading-caption"><span id="loadingText">INICIANDO PGH...</span><b id="loadingPercent">08%</b></div>
+    </div>
+    <div class="loading-footer">POWERED BY PRO GAMING HUB</div>
+  </div>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="PRO GAMING HUB inicio"><span class="brand-mark">PG</span><span>PRO GAMING <b>HUB</b><small>MOBILE EDITION</small></span></a>
@@ -68,6 +80,6 @@
     <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#games"><span>🎮</span>Juegos</a><button id="installButton"><span id="installIcon">＋</span><span id="installLabel">Instalar</span></button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=6"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
