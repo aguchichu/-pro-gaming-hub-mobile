@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - pghm-android-apk
+      - main
   workflow_dispatch:
 
 permissions:
