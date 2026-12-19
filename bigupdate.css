@@ -53,3 +53,24 @@
 .pgh-setting-row b{display:block;font-size:11px}.pgh-setting-row input{accent-color:var(--pgh-accent);width:18px;height:18px}
 .pgh-reduce-motion *, .pgh-reduce-motion *::before,.pgh-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 @media(max-width:360px){.pgh-tab-nav{gap:1px;padding:5px}.pgh-tab-nav button small{font-size:7px}.pgh-tab-nav button span{font-size:15px}}
+
+/* PGH 2.2 COMMUNITY EXPLORER */
+.pgh-tab-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.pgh-community-intro,.pgh-community-note{font-size:10px;color:#aaa;line-height:1.6}
+.pgh-community-search{display:grid;gap:9px}
+.pgh-community-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pgh-community-actions button{min-height:42px;padding:9px 6px;font-size:9px}
+.pgh-community-block{margin-top:20px;padding-top:15px;border-top:1px solid #ffffff12}
+.pgh-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pgh-category-grid button{border:1px solid #34343e;border-radius:10px;background:#101016;color:#eee;padding:11px 8px;text-align:left;font:inherit;font-size:10px}
+.pgh-category-grid button:active{border-color:var(--pgh-accent);background:var(--pgh-accent-soft)}
+.pgh-favorite-item{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid #ffffff12}
+.pgh-favorite-item>span{font-size:18px}
+.pgh-favorite-item>div{flex:1;min-width:0}
+.pgh-favorite-item b,.pgh-favorite-item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgh-favorite-item b{font-size:11px}.pgh-favorite-item small{font-size:8px;color:#999;margin-top:3px}
+.pgh-favorite-item a{color:var(--pgh-accent);font-size:8px;font-weight:900;text-decoration:none}
+.pgh-favorite-item button{border:0;border-radius:7px;background:#302027;color:#ff8790;padding:5px 9px}
+.pgh-empty-favorites{font-size:10px;color:#888;padding:8px 0}
+.pgh-community-note{margin-top:18px;border-top:1px solid #ffffff12;padding-top:12px}
+@media(max-width:360px){.pgh-tab-nav button small{font-size:6px}.pgh-community-actions{grid-template-columns:1fr}}
