@@ -1,5 +1,5 @@
-const CACHE='pgh-mobile-v5';
-const CORE=['./','./index.html','./styles.css?v=5','./app.js?v=5','./manifest.webmanifest','./icon.svg'];
+const CACHE='pgh-mobile-v6';
+const CORE=['./','./index.html','./styles.css?v=6','./app.js?v=6','./manifest.webmanifest','./icon.svg','./version.json'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
@@ -16,10 +16,13 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET')return;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
+ if(url.pathname.endsWith('/version.json')){
+  event.respondWith(fetch(request,{cache:'no-store'}));
+  return;
+ }
  if(request.mode==='navigate'){
   event.respondWith(fetch(request,{cache:'no-store'}).then(response=>{
-   const copy=response.clone();
-   caches.open(CACHE).then(cache=>cache.put('./index.html',copy));
+   if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put('./index.html',copy));}
    return response;
   }).catch(()=>caches.match('./index.html')));
   return;
@@ -27,10 +30,7 @@ self.addEventListener('fetch',event=>{
  event.respondWith(caches.match(request).then(cached=>{
   if(cached)return cached;
   return fetch(request).then(response=>{
-   if(response.ok){
-    const copy=response.clone();
-    caches.open(CACHE).then(cache=>cache.put(request,copy));
-   }
+   if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
    return response;
   });
  }));
