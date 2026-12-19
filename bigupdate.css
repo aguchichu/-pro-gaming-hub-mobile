@@ -37,3 +37,19 @@
 #games .game-card{min-width:0}
 :root[data-pgh-theme="green"] .primary,:root[data-pgh-theme="purple"] .primary,:root[data-pgh-theme="blue"] .primary{background:var(--pgh-accent);color:#08080c}
 @media(min-width:700px){.pgh-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* PGH 2.1 APP NAVIGATION */
+.pgh-tab-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0 18px;padding:7px;background:#111117;border:1px solid #2d2d36;border-radius:15px;position:sticky;top:5px;z-index:4;backdrop-filter:blur(16px)}
+.pgh-tab-nav button{display:flex;min-width:0;align-items:center;justify-content:center;gap:4px;flex-direction:column;border:0;border-radius:10px;background:transparent;color:#858590;padding:8px 2px;font-family:inherit}
+.pgh-tab-nav button span{font-size:17px;line-height:1.1}.pgh-tab-nav button small{font-size:8px;font-weight:800;white-space:nowrap}
+.pgh-tab-nav button.active{background:var(--pgh-accent-soft);color:var(--pgh-accent);box-shadow:inset 0 0 0 1px var(--pgh-accent)}
+.pgh-tab-page[hidden]{display:none!important}
+.pgh-settings-extra{margin-top:15px;padding:15px;background:#111117;border:1px solid #30303a;border-radius:14px}
+.pgh-setting-label{display:block;color:#aaa;font-size:10px;margin:0 0 7px}
+.pgh-setting-note,.pgh-setting-row small{display:block;color:#92929e;font-size:9px;line-height:1.5;margin-top:7px}
+.pgh-settings-divider{height:1px;background:#30303a;margin:17px 0}
+.pgh-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff12}
+.pgh-setting-row b{display:block;font-size:11px}.pgh-setting-row input{accent-color:var(--pgh-accent);width:18px;height:18px}
+.pgh-reduce-motion *, .pgh-reduce-motion *::before,.pgh-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+@media(max-width:360px){.pgh-tab-nav{gap:1px;padding:5px}.pgh-tab-nav button small{font-size:7px}.pgh-tab-nav button span{font-size:15px}}
