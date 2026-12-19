@@ -40,7 +40,7 @@ document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('cl
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
 // PGH AUTO UPDATE SYSTEM
-const APP_VERSION='1.03';
+const APP_VERSION='2.0.0';
 let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
@@ -144,7 +144,7 @@ function releaseWakeLock(){if(wakeLock){wakeLock.release().catch(()=>{});wakeLoc
 turboStart.addEventListener('click',()=>{
  if(turboRunning){stopTurboTimer();return}
  if(turboRemaining<=0)turboRemaining=turboMinutes*60;
- turboRunning=true;turboStart.textContent='Pausar sesión';turboState.textContent='EN CURSO';
+ turboRunning=true;window.dispatchEvent(new Event('pgh-session-start'));turboStart.textContent='Pausar sesión';turboState.textContent='EN CURSO';
  turboInterval=setInterval(()=>{if(turboRemaining>0){turboRemaining--;renderTurboClock()}if(turboRemaining<=0){clearInterval(turboInterval);turboInterval=null;turboRunning=false;turboStart.textContent='Iniciar sesión';turboState.textContent='FINALIZADA';releaseWakeLock();notify('¡Sesión de '+selectedTurboGame+' completada! Buen descanso.')}},1000);
 });
 document.getElementById('turboReset').addEventListener('click',()=>{if(turboInterval)clearInterval(turboInterval);turboInterval=null;turboRunning=false;turboRemaining=turboMinutes*60;turboStart.textContent='Iniciar sesión';turboState.textContent='LISTO';renderTurboClock()});
