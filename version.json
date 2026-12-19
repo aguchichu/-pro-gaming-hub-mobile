@@ -1,10 +1,10 @@
 {
-  "version": "1.02",
+  "version": "1.03",
   "name": "PGH Mobile",
   "release_date": "2026-12-19",
   "notes": [
-    "Pantalla de carga animada PRO GAMING HUB",
-    "Sistema de actualización automática",
+    "Pantalla de carga con duración mínima de 2,2 segundos",
+    "Actualización automática",
     "Game Turbo con temporizador y pantalla activa"
   ]
 }
