@@ -1,4 +1,4 @@
-const CACHE='pgh-mobile-v11';
+const CACHE='pgh-mobile-v12';
 const CORE=['./','./index.html','./styles.css?v=9','./app.js?v=9','./manifest.webmanifest','./icon.svg','./version.json','./bigupdate.css?v=3','./bigupdate.js?v=3'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
