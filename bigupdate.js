@@ -2,8 +2,8 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const edition=location.pathname.includes('/social/')?'soc':location.pathname.includes('/soldier/')?'sol':'cla';
- const KEY='pgh_bigupdate_v2_'+edition;
- const defaults={appName:'PGH Mobile',reduceMotion:false,showToasts:true,name:'Aguchichu',tag:'PRO PLAYER',xp:0,coins:0,level:1,played:0,missions:{},achievements:[],games:[],newsRead:[],theme:'red',dailyClaim:'',sessions:0};
+ const KEY=edition==='cla'?'pgh_bigupdate_v2':'pgh_bigupdate_v2_'+edition;
+ const defaults={appName:location.pathname.includes('/social/')?'PGHMsoc':location.pathname.includes('/soldier/')?'PGHMsol':'PGHMcla',reduceMotion:false,showToasts:true,name:'Aguchichu',tag:'PRO PLAYER',xp:0,coins:0,level:1,played:0,missions:{},achievements:[],games:[],newsRead:[],theme:(location.pathname.includes('/social/')?'purple':location.pathname.includes('/soldier/')?'green':'red'),dailyClaim:'',sessions:0};
  let data;
  try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){data={...defaults};}
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){toast('No se pudo guardar. Revisá el espacio disponible.');}};
@@ -89,6 +89,7 @@
    community:['#community']
   };
   const labels={home:['⌂','Inicio'],games:['🎮','Juegos'],turbo:['⚡','Turbo'],progress:['🏆','Progreso'],profile:['👤','Perfil'],settings:['⚙','Ajustes'],community:['🌐','Comunidad']};
+  if(edition==='soc'){groups.creator=['#creatorStudio'];labels.creator=['✍️','Creator'];}
   const pages={};
   Object.keys(groups).forEach(key=>{
    const page=document.createElement('div');page.className='pgh-tab-page';page.dataset.page=key;page.hidden=key!=='home';pages[key]=page;
@@ -142,13 +143,35 @@
   if(loading)loading.textContent=name.toUpperCase();
  }
 
+
+ // PGHMsoc Creator Studio: local content planner
+ function setupCreatorStudio(){
+  if(edition!=='soc'||$('creatorStudio'))return;
+  const main=document.querySelector('main');if(!main)return;
+  const section=document.createElement('section');section.id='creatorStudio';section.className='section pgh-panel pgh-section-anchor';
+  section.innerHTML='<div class="pgh-panel-head"><div><p class="eyebrow">PGHMsoc · CREATOR STUDIO</p><h3>✍️ Planificador de contenido</h3></div><span class="pgh-online-pill">MI ESTUDIO</span></div><p class="pgh-community-intro">Organizá ideas, fechas y plataformas en el mismo PGHM que ya usás para jugar.</p><form id="creatorIdeaForm" class="pgh-form"><input id="creatorIdeaTitle" class="pgh-input" maxlength="70" placeholder="Título de la idea o publicación" required><select id="creatorIdeaPlatform" class="pgh-input"><option>YouTube</option><option>YouTube Shorts</option><option>TikTok</option><option>Instagram</option><option>Otra</option></select><input id="creatorIdeaDate" class="pgh-input" type="date"><textarea id="creatorIdeaNotes" class="pgh-input" maxlength="1200" placeholder="Guion, descripción o notas..."></textarea><button class="pgh-action">＋ GUARDAR IDEA</button></form><div class="pgh-creator-list" id="creatorIdeaList"></div><div class="pgh-settings-divider"></div><div class="pgh-panel-head"><div><p class="eyebrow">ACCESO DE CREADOR</p><h3>📡 Tus plataformas</h3></div></div><div class="pgh-community-actions"><button class="pgh-action" type="button" id="creatorYT">▶ YouTube Studio</button><button class="pgh-action" type="button" id="creatorTT">♪ TikTok Studio</button></div><p class="pgh-community-note">Las ideas se guardan en este dispositivo. Las estadísticas privadas y la publicación automática requieren integraciones oficiales y autorización.</p>';
+  main.appendChild(section);
+  const storageKey='pghmsoc_creator_ideas_v1';let ideas=[];try{ideas=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(ideas))ideas=[];}catch(e){ideas=[];}
+  const esc=s=>escapeHTML(s);
+  function renderIdeas(){
+   const list=$('creatorIdeaList');
+   list.innerHTML=ideas.length?ideas.map((item,i)=>'<article class="pgh-creator-item"><div><b>'+esc(item.title)+'</b><small>'+esc(item.platform)+' · '+esc(item.date||'Sin fecha')+'</small><p>'+esc(item.notes||'Sin notas')+'</p></div><button type="button" data-creator-remove="'+i+'" aria-label="Eliminar idea">×</button></article>').join(''):'<p class="pgh-empty-favorites">Todavía no hay ideas guardadas. ¡Armá la primera!</p>';
+   list.querySelectorAll('[data-creator-remove]').forEach(b=>b.onclick=()=>{ideas.splice(Number(b.dataset.creatorRemove),1);saveIdeas();});
+  }
+  function saveIdeas(){localStorage.setItem(storageKey,JSON.stringify(ideas));renderIdeas();}
+  $('creatorIdeaForm').onsubmit=e=>{e.preventDefault();ideas.unshift({title:$('creatorIdeaTitle').value.trim(),platform:$('creatorIdeaPlatform').value,date:$('creatorIdeaDate').value,notes:$('creatorIdeaNotes').value.trim()});saveIdeas();e.target.reset();toast('Idea guardada en Creator Studio.');};
+  $('creatorYT').onclick=()=>window.open('https://studio.youtube.com/','_blank','noopener,noreferrer');
+  $('creatorTT').onclick=()=>window.open('https://www.tiktok.com/creator-center','_blank','noopener,noreferrer');
+  renderIdeas();
+ }
+
  // PGH 2.2 COMMUNITY EXPLORER
  function setupCommunity(){
   const main=document.querySelector('main');if(!main||$('community'))return;
   const section=document.createElement('section');section.id='community';section.className='section pgh-panel pgh-section-anchor';
   section.innerHTML='<div class="pgh-panel-head"><div><p class="eyebrow">CREADORES Y COMUNIDAD</p><h3>🌐 Explorador de canales</h3></div><span class="pgh-online-pill">YOUTUBE + TIKTOK</span></div><p class="pgh-community-intro">Encontrá creadores, explorá contenido gamer y guardá tus canales favoritos.</p><div class="pgh-community-search"><input id="pghCreatorQuery" class="pgh-input" maxlength="80" placeholder="Buscar canal o creador..." aria-label="Buscar canal o creador"><div class="pgh-community-actions"><button class="pgh-action" id="pghSearchYT">▶ Buscar en YouTube</button><button class="pgh-action" id="pghSearchTT">♪ Buscar en TikTok</button></div></div><div class="pgh-community-block"><p class="eyebrow">EXPLORAR POR CATEGORÍA</p><div class="pgh-category-grid">'+['Minecraft','Roblox','Gaming','Humor y memes','Tutoriales','Shorts'].map((c,i)=>'<button type="button" data-pgh-category="'+c+'">'+['⛏️','🧱','🎮','😂','💡','📱'][i]+' '+c+'</button>').join('')+'</div></div><div class="pgh-community-block"><div class="pgh-panel-head"><div><p class="eyebrow">TU COLECCIÓN</p><h3>⭐ Canales favoritos</h3></div><small id="pghFavoriteCount">0 GUARDADOS</small></div><form id="pghFavoriteForm" class="pgh-form"><input id="pghFavoriteName" class="pgh-input" maxlength="40" placeholder="Nombre del canal" required><input id="pghFavoriteUrl" class="pgh-input" type="url" placeholder="URL del canal de YouTube o TikTok" required><button class="pgh-action">＋ GUARDAR CANAL</button></form><div id="pghFavoriteList" class="pgh-favorite-list"></div></div><p class="pgh-community-note">Las búsquedas muestran resultados directamente en YouTube o TikTok. Los favoritos se guardan solo en este dispositivo. PGH no publica ni accede a cuentas sociales.</p>';
   main.appendChild(section);
-  const KEY='pgh_community_favorites_v1_'+edition;let favorites=[];try{favorites=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
+  const KEY=edition==='cla'?'pgh_community_favorites_v1':'pgh_community_favorites_v1_'+edition;let favorites=[];try{favorites=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
   const query=$('pghCreatorQuery');
   function search(platform,term){const q=(term||query.value||'').trim();if(!q){toast('Escribí qué canal querés encontrar.');query.focus();return;}const url=platform==='youtube'?'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIQAg%253D%253D':'https://www.tiktok.com/search/user?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer');}
   $('pghSearchYT').onclick=()=>search('youtube');$('pghSearchTT').onclick=()=>search('tiktok');
@@ -169,6 +192,7 @@
   renderFavorites();
  }
  setupCommunity();
+ setupCreatorStudio();
 
  setupNavigation();
  setupAppSettings();
