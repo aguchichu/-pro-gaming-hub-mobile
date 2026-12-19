@@ -1,5 +1,5 @@
-const CACHE='pghmsoc-v2';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','../styles.css?v=9','../app.js?v=9','../bigupdate.css?v=3','../bigupdate.js?v=3','../version.json'];
+const CACHE='pghmsoc-v3';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','../styles.css?v=9','../app.js?v=9','../bigupdate.css?v=3','../bigupdate.js?v=3','../version.json','../pro-ai.css?v=1','../pro-ai.js?v=1'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('pghmsoc-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
