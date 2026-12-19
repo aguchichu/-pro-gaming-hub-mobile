@@ -1,0 +1,39 @@
+
+/* PGH BIG UPDATE 2.0 */
+:root{--pgh-accent:#ef4654;--pgh-accent-soft:#401b24}
+:root[data-pgh-theme="green"]{--pgh-accent:#39df83;--pgh-accent-soft:#123c2a}
+:root[data-pgh-theme="purple"]{--pgh-accent:#a78bfa;--pgh-accent-soft:#30234e}
+:root[data-pgh-theme="blue"]{--pgh-accent:#54a8ff;--pgh-accent-soft:#17324d}
+.pgh-v2-hero{padding:17px;border:1px solid #3a252b;border-radius:16px;background:linear-gradient(135deg,#281117,#111116 65%);margin:18px 0}
+.pgh-v2-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pgh-v2-kicker,.pgh-mini-label{font-size:9px;letter-spacing:1.5px;color:#aaa;font-weight:900}
+.pgh-level-pill,.pgh-online-pill{border:1px solid #51303a;border-radius:30px;padding:6px 9px;color:#ff8790;font-size:9px;font-weight:900}
+.pgh-v2-hero h2{font-size:23px;margin:12px 0 4px}.pgh-v2-hero h2 span{color:var(--pgh-accent)}
+.pgh-v2-hero p{font-size:11px;color:#aaa;margin:0}
+.pgh-progress{height:8px;background:#30242a;border-radius:20px;overflow:hidden;margin:15px 0 7px}
+.pgh-progress i{display:block;height:100%;width:0;background:var(--pgh-accent);border-radius:20px;box-shadow:0 0 12px var(--pgh-accent);transition:width .3s}
+.pgh-progress-meta{display:flex;justify-content:space-between;font-size:9px;color:#aaa}
+.pgh-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.pgh-quick-card,.pgh-panel{background:#14141b;border:1px solid #30303a;border-radius:14px;padding:13px}
+.pgh-quick-card span{font-size:18px}.pgh-quick-card b{display:block;font-size:18px;margin-top:5px}.pgh-quick-card small{font-size:9px;color:#999}
+.pgh-panel{margin:14px 0}.pgh-panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.pgh-panel h3{font-size:16px;margin:0}.pgh-panel-head small{font-size:9px;color:#aaa}
+.pgh-action,.pgh-secondary,.pgh-mission-action{border:1px solid #493039;border-radius:9px;background:var(--pgh-accent-soft);color:#fff;padding:10px 12px;font-size:10px;font-weight:900}
+.pgh-action:disabled{opacity:.5}
+.pgh-mission{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #ffffff12}
+.pgh-mission>span{font-size:20px}.pgh-mission>div{flex:1;min-width:0}.pgh-mission b,.pgh-mission small{display:block}.pgh-mission b{font-size:11px}.pgh-mission small{font-size:9px;color:#999;margin-top:3px}
+.pgh-mission-action{padding:8px 9px;font-size:8px}.pgh-mission.completed{opacity:.5}
+.pgh-achievement{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff12;opacity:.45}
+.pgh-achievement.earned{opacity:1}.pgh-achievement>span{font-size:22px}.pgh-achievement div{flex:1}.pgh-achievement b,.pgh-achievement small{display:block}.pgh-achievement b{font-size:11px}.pgh-achievement small{font-size:9px;color:#999;margin-top:3px}.pgh-achievement i{font-size:7px;color:var(--pgh-accent);font-style:normal;font-weight:900}
+.pgh-profile-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pgh-profile-avatar{width:48px;height:48px;border-radius:15px;background:var(--pgh-accent-soft);border:1px solid var(--pgh-accent);display:grid;place-items:center;font-weight:900;font-size:16px}.pgh-profile-row b,.pgh-profile-row small{display:block}.pgh-profile-row b{font-size:14px}.pgh-profile-row small{font-size:9px;color:#aaa;margin-top:3px}
+.pgh-form{display:grid;gap:9px}.pgh-form input,.pgh-input{width:100%;background:#09090e;border:1px solid #34343e;border-radius:9px;padding:11px;color:#fff;font:inherit;font-size:11px;box-sizing:border-box}
+.pgh-library-item{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #ffffff12}.pgh-library-item b{flex:1;font-size:11px}.pgh-game-icon{font-size:19px}.pgh-library-item button{border:0;background:#302027;color:#ff8790;border-radius:7px;padding:5px 10px}
+.pgh-news-card{display:flex;gap:11px;padding:11px 0;border-top:1px solid #ffffff12}.pgh-news-card>span{font-size:24px}.pgh-news-card div{flex:1}.pgh-news-card small,.pgh-news-card b{display:block}.pgh-news-card small{font-size:8px;color:var(--pgh-accent);font-weight:900;letter-spacing:1px}.pgh-news-card b{font-size:12px;margin-top:4px}.pgh-news-card p{font-size:10px;color:#aaa;line-height:1.5;margin:4px 0 0}
+.pgh-theme-row{display:flex;gap:8px;flex-wrap:wrap}.pgh-theme-row button{border:1px solid #444;border-radius:9px;padding:9px 12px;background:#111;color:#fff;font-size:10px}.pgh-theme-row button.selected{border-color:var(--pgh-accent);background:var(--pgh-accent-soft)}
+.pgh-theme-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--dot)}
+.pgh-music-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pgh-music-controls label{font-size:10px;color:#ddd}.pgh-music-controls input{max-width:100%;font-size:10px}
+.pgh-release-note{font-size:10px;color:#aaa;line-height:1.6;padding-left:17px}
+.pgh-status-line{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:8px 0;border-top:1px solid #ffffff12}.pgh-status-line b{color:var(--pgh-accent)}
+.pgh-section-anchor{scroll-margin-top:16px}
+#games .game-card{min-width:0}
+:root[data-pgh-theme="green"] .primary,:root[data-pgh-theme="purple"] .primary,:root[data-pgh-theme="blue"] .primary{background:var(--pgh-accent);color:#08080c}
+@media(min-width:700px){.pgh-quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
