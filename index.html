@@ -9,6 +9,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=9">
   <link rel="stylesheet" href="./bigupdate.css?v=3">
+  <link rel="stylesheet" href="./pro-ai.css?v=1">
   <title>PGHMcla | PRO GAMING HUB Classic</title>
 </head>
 <body>
@@ -34,7 +35,7 @@
         <p class="eyebrow">TU CENTRO GAMER</p>
         <h1>Todo tu mundo<br><span>gamer, en tu bolsillo.</span></h1>
         <p class="muted">Tu hub de juegos y herramientas, estés donde estés.</p>
-        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile <b>v3.1.0</b></span></div>
+        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile <b>v3.2.0</b></span></div>
       </section>
       <section class="stats" aria-label="Estadísticas del perfil">
         <article><span class="stat-icon">⚡</span><div><strong id="statXP">0 XP</strong><small>Experiencia</small></div></article>
@@ -154,9 +155,19 @@
     </main>
     <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#missions"><span>🎯</span>Misiones</a><button id="installButton"><span id="installIcon">＋</span><span id="installLabel">Instalar</span></button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
   </div>
+  <button class="pro-ai-launcher" id="proAiLauncher" aria-expanded="false" aria-controls="proAiPanel"><span class="ai-orb">AI</span><span>PRO AI</span></button>
+  <section class="pro-ai-panel" id="proAiPanel" role="dialog" aria-label="Chat PRO AI">
+    <header class="pro-ai-head"><div class="pro-ai-avatar">AI</div><div class="pro-ai-headcopy"><b>PRO AI</b><small>Tu asistente gamer de PGHM</small></div><button class="pro-ai-close" id="proAiClose" aria-label="Cerrar">×</button></header>
+    <div class="pro-ai-model"><span>Motor preferido</span><select id="proAiProvider" aria-label="Motor preferido" style="background:#20222b;color:#fff;border:0;border-radius:6px;padding:4px"><option value="openai">GPT · principal</option><option value="google">Gemini · alternativo</option></select></div>
+    <div class="pro-ai-messages" id="proAiMessages" aria-live="polite"></div>
+    <div class="pro-ai-typing" id="proAiTyping">PRO AI está pensando...</div>
+    <form class="pro-ai-composer" onsubmit="return false"><textarea id="proAiInput" rows="1" maxlength="1200" placeholder="Escribile a PRO AI..." aria-label="Mensaje para PRO AI"></textarea><button class="pro-ai-send" id="proAiSend" aria-label="Enviar">➤</button></form>
+    <div class="pro-ai-foot">Soporte local activo · Conexión GPT/Gemini pendiente</div>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./app.js?v=9"></script>
-  <script>window.PGH_APP_VERSION="3.1.0";</script>
+  <script>window.PGH_APP_VERSION="3.2.0";</script>
   <script src="./bigupdate.js?v=3"></script>
+  <script src="./pro-ai.js?v=1"></script>
 </body>
 </html>
