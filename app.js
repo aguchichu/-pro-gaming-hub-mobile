@@ -40,7 +40,7 @@ document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('cl
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
 // PGH AUTO UPDATE SYSTEM
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.2.0';
 let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
