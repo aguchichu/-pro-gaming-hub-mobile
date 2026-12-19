@@ -1,10 +1,12 @@
 {
-  "version": "1.03",
+  "version": "2.0.0",
   "name": "PGH Mobile",
   "release_date": "2026-12-19",
   "notes": [
-    "Pantalla de carga con duración mínima de 2,2 segundos",
-    "Actualización automática",
-    "Game Turbo con temporizador y pantalla activa"
+    "BIG UPDATE 2.0: Dashboard gamer con progreso, niveles y XP",
+    "Perfil personalizable, biblioteca ampliada y Game Stats",
+    "Misiones, recompensas, monedas y colección de logros",
+    "PGH News, reproductor de audio local y temas de color",
+    "PGH Update Center y mejoras de experiencia móvil"
   ]
 }
