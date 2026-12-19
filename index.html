@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="PRO GAMING HUB Mobile">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PRO GAMING HUB</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PRO GAMING HUB inicio"><span class="brand-mark">PG</span><span>PRO GAMING <b>HUB</b><small>MOBILE EDITION</small></span></a>
+      <button class="avatar" id="profileButton" aria-label="Perfil">AG</button>
+    </header>
+    <main>
+      <section class="welcome">
+        <p class="eyebrow">TU CENTRO GAMER</p>
+        <h1>Todo tu mundo<br><span>gamer, en tu bolsillo.</span></h1>
+        <p class="muted">Tu hub de juegos y herramientas, estés donde estés.</p>
+        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile preview</span></div>
+      </section>
+      <section class="stats" aria-label="Estadísticas del perfil">
+        <article><span class="stat-icon">⚡</span><div><strong>0 XP</strong><small>Experiencia</small></div></article>
+        <article><span class="stat-icon">🪙</span><div><strong>0</strong><small>Monedas</small></div></article>
+        <article><span class="stat-icon">🏆</span><div><strong>0</strong><small>Logros</small></div></article>
+      </section>
+      <section class="section" id="games">
+        <div class="section-heading"><div><p class="eyebrow">TU BIBLIOTECA</p><h2>Mis juegos</h2></div><span class="count">04 JUEGOS</span></div>
+        <div class="game-grid">
+          <button class="game-card" data-game="Roblox"><span class="game-art roblox">R</span><span><b>Roblox</b><small>Experiencias y utilidades</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Minecraft Java"><span class="game-art java">▦</span><span><b>Minecraft Java</b><small>Mods y rendimiento</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Minecraft Bedrock"><span class="game-art bedrock">◆</span><span><b>Minecraft Bedrock</b><small>Complementos y ajustes</small></span><span class="arrow">↗</span></button>
+          <button class="game-card" data-game="Fortnite"><span class="game-art fortnite">F</span><span><b>Fortnite</b><small>Centro de herramientas</small></span><span class="arrow">↗</span></button>
+        </div>
+      </section>
+      <section class="section tools-panel">
+        <div class="section-heading"><div><p class="eyebrow">PRÓXIMAMENTE</p><h2>Tu espacio PGH</h2></div></div>
+        <div class="feature-row"><span class="feature-icon">👤</span><div><b>Cuenta PGH</b><small>Inicio de sesión y perfil sincronizado en preparación.</small></div><span class="tag">EN CAMINO</span></div>
+        <div class="feature-row"><span class="feature-icon">🧰</span><div><b>Herramientas gamer</b><small>Accesos y utilidades adaptados al móvil.</small></div><span class="tag">EN CAMINO</span></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#games"><span>🎮</span>Juegos</a><button id="installButton" hidden><span>＋</span>Instalar</button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
