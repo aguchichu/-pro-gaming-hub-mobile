@@ -34,7 +34,7 @@
   if($('gameCount'))$('gameCount').textContent=(4+data.games.length)+' JUEGOS';
   if($('customGames'))$('customGames').innerHTML=data.games.map((g,i)=>'<div class="pgh-library-item"><span class="pgh-game-icon">🎮</span><b>'+escapeHTML(g)+'</b><button data-remove-game="'+i+'" aria-label="Quitar '+escapeHTML(g)+'">×</button></div>').join('');
   document.querySelectorAll('[data-remove-game]').forEach(b=>b.onclick=()=>{data.games.splice(Number(b.dataset.removeGame),1);save();render();});
-  document.querySelectorAll('[data-mission]').forEach(b=>{const done=!!data.missions[b.dataset.mission];b.classList.toggle('completed',done);b.disabled=done;b.querySelector('.pgh-mission-action').textContent=done?'COMPLETADA':'RECLAMAR';});
+  document.querySelectorAll('[data-mission]').forEach(b=>{const done=!!data.missions[b.dataset.mission];b.classList.toggle('completed',done);b.disabled=done;b.textContent=done?'COMPLETADA':'RECLAMAR';});
   if($('dailyButton')){$('dailyButton').disabled=data.dailyClaim===today();$('dailyButton').textContent=data.dailyClaim===today()?'RECOMPENSA RECLAMADA':'RECLAMAR +50 XP / +25 🪙';}
   if($('updateVersion'))$('updateVersion').textContent='v'+(window.PGH_APP_VERSION||'2.0.0');
   if($('onlineStatus'))$('onlineStatus').textContent=navigator.onLine?'CONECTADO':'MODO SIN CONEXIÓN';
@@ -68,6 +68,7 @@
  if($('newsFeed'))$('newsFeed').innerHTML=news.map(n=>'<article class="pgh-news-card"><span>'+n[0]+'</span><div><small>'+n[3]+'</small><b>'+n[1]+'</b><p>'+n[2]+'</p></div></article>').join('');
  if($('quickNews'))$('quickNews').textContent='BIG UPDATE 2.0 · 10 sistemas gamer';
  window.addEventListener('online',render);window.addEventListener('offline',render);
+ window.addEventListener('pgh-session-start',()=>{data.sessions+=1;save();render();});
  // Track active use in one-minute increments while the page is visible.
  setInterval(()=>{if(document.visibilityState==='visible'){data.played+=1;save();if($('statPlayed'))$('statPlayed').textContent=Math.floor(data.played/60)+' min';}},60000);
  if(!data.achievements.includes('level-2')&&data.level>=2)data.achievements.push('level-2');
