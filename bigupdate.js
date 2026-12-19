@@ -34,7 +34,7 @@
   if($('gameCount'))$('gameCount').textContent=(4+data.games.length)+' JUEGOS';
   if($('customGames'))$('customGames').innerHTML=data.games.map((g,i)=>'<div class="pgh-library-item"><span class="pgh-game-icon">🎮</span><b>'+escapeHTML(g)+'</b><button data-remove-game="'+i+'" aria-label="Quitar '+escapeHTML(g)+'">×</button></div>').join('');
   document.querySelectorAll('[data-remove-game]').forEach(b=>b.onclick=()=>{data.games.splice(Number(b.dataset.removeGame),1);save();render();});
-  document.querySelectorAll('[data-mission]').forEach(b=>{const done=!!data.missions[b.dataset.mission];b.classList.toggle('completed',done);b.disabled=done;b.textContent=done?'COMPLETADA':'RECLAMAR';});
+  document.querySelectorAll('[data-mission]').forEach(b=>{const done=!!data.missions[b.dataset.mission];b.closest('.pgh-mission')?.classList.toggle('completed',done);b.disabled=done;b.textContent=done?'COMPLETADA':'RECLAMAR';});
   if($('dailyButton')){$('dailyButton').disabled=data.dailyClaim===today();$('dailyButton').textContent=data.dailyClaim===today()?'RECOMPENSA RECLAMADA':'RECLAMAR +50 XP / +25 🪙';}
   if($('updateVersion'))$('updateVersion').textContent='v'+(window.PGH_APP_VERSION||'2.0.0');
   if($('onlineStatus'))$('onlineStatus').textContent=navigator.onLine?'CONECTADO':'MODO SIN CONEXIÓN';
