@@ -7,7 +7,8 @@
   <meta name="description" content="PRO GAMING HUB Mobile">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./bigupdate.css?v=1">
   <title>PRO GAMING HUB</title>
 </head>
 <body>
@@ -33,13 +34,26 @@
         <p class="eyebrow">TU CENTRO GAMER</p>
         <h1>Todo tu mundo<br><span>gamer, en tu bolsillo.</span></h1>
         <p class="muted">Tu hub de juegos y herramientas, estés donde estés.</p>
-        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile <b>v1.01</b></span></div>
+        <div class="hero-actions"><button class="primary" id="exploreButton">Explorar juegos <span>↗</span></button><span class="status"><i></i> PGH Mobile <b>v2.0.0</b></span></div>
       </section>
       <section class="stats" aria-label="Estadísticas del perfil">
-        <article><span class="stat-icon">⚡</span><div><strong>0 XP</strong><small>Experiencia</small></div></article>
-        <article><span class="stat-icon">🪙</span><div><strong>0</strong><small>Monedas</small></div></article>
-        <article><span class="stat-icon">🏆</span><div><strong>0</strong><small>Logros</small></div></article>
+        <article><span class="stat-icon">⚡</span><div><strong id="statXP">0 XP</strong><small>Experiencia</small></div></article>
+        <article><span class="stat-icon">🪙</span><div><strong id="statCoins">0</strong><small>Monedas</small></div></article>
+        <article><span class="stat-icon">🏆</span><div><strong id="statAchievements">0</strong><small>Logros</small></div></article>
       </section>
+      <section class="pgh-v2-hero pgh-section-anchor" id="pghDashboard">
+        <div class="pgh-v2-top"><span class="pgh-v2-kicker">PLAYER DASHBOARD · BIG UPDATE</span><span class="pgh-level-pill" id="heroLevel">NIVEL 1</span></div>
+        <h2>Bienvenido a <span>PGH 2.0</span></h2>
+        <p>Tu progreso gamer, tus juegos y tus recompensas en un solo lugar.</p>
+        <div class="pgh-progress"><i id="heroProgress"></i></div>
+        <div class="pgh-progress-meta"><span id="heroProgressText">0% hacia nivel 2</span><b><span id="heroXP">0 XP</span> · 🪙 <span id="heroCoins">0</span></b></div>
+      </section>
+      <div class="pgh-quick-grid">
+        <a class="pgh-quick-card" href="#missions"><span>🎯</span><b>Misiones</b><small>Completá desafíos</small></a>
+        <a class="pgh-quick-card" href="#profile"><span>👤</span><b>Mi perfil</b><small>Tu identidad gamer</small></a>
+        <a class="pgh-quick-card" href="#achievements"><span>🏆</span><b>Logros</b><small>Desbloqueá insignias</small></a>
+        <a class="pgh-quick-card" href="#updateCenter"><span>🔄</span><b>Updates</b><small>Centro de versiones</small></a>
+      </div>
       <section class="section" id="games">
         <div class="section-heading"><div><p class="eyebrow">TU BIBLIOTECA</p><h2>Mis juegos</h2></div><span class="count">04 JUEGOS</span></div>
         <div class="game-grid">
@@ -71,15 +85,78 @@
         <label class="turbo-check"><input type="checkbox"> <span>Cerrar descargas o tareas que no necesites</span></label>
         <p class="turbo-note">PGH no modifica los FPS, la RAM ni la temperatura del dispositivo. Estas herramientas ayudan a organizar tu sesión.</p>
       </section>
+      <section class="section pgh-panel pgh-section-anchor" id="missions">
+        <div class="pgh-panel-head"><div><p class="eyebrow">DESAFÍOS PGH</p><h3>🎯 Misiones</h3></div><small id="missionCount">0/4</small></div>
+        <div class="pgh-mission" data-mission-row><span>🚀</span><div><b>Entrá a PGH</b><small>Abriste la plataforma · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-open">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>🎮</span><div><b>Explorá tu biblioteca</b><small>Revisá tus juegos favoritos · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-library">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>👤</span><div><b>Personalizá tu perfil</b><small>Elegí tu identidad gamer · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-profile">RECLAMAR</button></div>
+        <div class="pgh-mission"><span>⚡</span><div><b>Prepará una sesión</b><small>Usá Game Turbo · +25 XP</small></div><button class="pgh-mission-action" data-mission="daily-session">RECLAMAR</button></div>
+        <button class="pgh-action" id="dailyButton" style="width:100%;margin-top:12px">RECLAMAR +50 XP / +25 🪙</button>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="profile">
+        <div class="pgh-panel-head"><div><p class="eyebrow">IDENTIDAD DIGITAL</p><h3>👤 Perfil Gamer</h3></div><span class="pgh-online-pill" id="onlineStatus">CONECTADO</span></div>
+        <div class="pgh-profile-row"><div class="pgh-profile-avatar" id="profileAvatar">AG</div><div><b id="profileName">Aguchichu</b><small id="profileTag">PRO PLAYER</small></div></div>
+        <form class="pgh-form" id="profileForm"><input id="nameInput" maxlength="20" placeholder="Tu nombre gamer" aria-label="Nombre gamer"><input id="tagInput" maxlength="24" placeholder="Tu título" aria-label="Título gamer"><button class="pgh-action">GUARDAR PERFIL</button></form>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="achievements">
+        <div class="pgh-panel-head"><div><p class="eyebrow">COLECCIÓN</p><h3>🏆 Logros e insignias</h3></div></div>
+        <div id="achievementList"></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="libraryManager">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU COLECCIÓN</p><h3>🎮 Biblioteca personal</h3></div><small id="gameCount">04 JUEGOS</small></div>
+        <div id="customGames"></div>
+        <form class="pgh-form" id="addGameForm" style="margin-top:12px"><input class="pgh-input" id="newGameInput" maxlength="28" placeholder="Nombre de otro juego..." aria-label="Nuevo juego"><button class="pgh-action">＋ AGREGAR JUEGO</button></form>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="pghStats">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU ACTIVIDAD</p><h3>📊 Game Stats</h3></div></div>
+        <div class="pgh-status-line"><span>Tiempo en PGH</span><b id="statPlayed">0 min</b></div>
+        <div class="pgh-status-line"><span>Nivel actual</span><b id="statLevel">1</b></div>
+        <div class="pgh-status-line"><span>Sesiones registradas</span><b id="statSessions">0</b></div>
+        <p class="muted" style="font-size:9px">El tiempo registra minutos con PGH abierto y visible en esta instalación.</p>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="news">
+        <div class="pgh-panel-head"><div><p class="eyebrow">CENTRO DE NOVEDADES</p><h3>📰 PGH News</h3></div><small id="newsCount">3 NOVEDADES</small></div>
+        <div id="newsFeed"></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="music">
+        <div class="pgh-panel-head"><div><p class="eyebrow">TU AMBIENTE</p><h3>🎵 PGH Music</h3></div></div>
+        <p class="muted" style="font-size:10px">Reproducí archivos de audio guardados en tu dispositivo. PGH no incluye música protegida ni transmite audio desde internet.</p>
+        <p id="musicName" style="font-size:10px;color:#ddd">Ningún archivo seleccionado</p>
+        <div class="pgh-music-controls"><label>Elegir audio <input type="file" id="musicFile" accept="audio/*"></label><button class="pgh-action" id="musicPlay">Reproducir</button></div>
+        <audio id="musicAudio" controls style="width:100%;margin-top:12px"></audio>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="settings">
+        <div class="pgh-panel-head"><div><p class="eyebrow">A TU MANERA</p><h3>🎨 Personalización</h3></div></div>
+        <p class="muted" style="font-size:10px">Elegí el color de acento de tu PGH.</p>
+        <div class="pgh-theme-row"><button data-theme="red"><i class="pgh-theme-dot" style="--dot:#ef4654"></i>Rojo PGH</button><button data-theme="green"><i class="pgh-theme-dot" style="--dot:#39df83"></i>Verde</button><button data-theme="purple"><i class="pgh-theme-dot" style="--dot:#a78bfa"></i>Violeta</button><button data-theme="blue"><i class="pgh-theme-dot" style="--dot:#54a8ff"></i>Azul</button></div>
+      </section>
+      <section class="section pgh-panel pgh-section-anchor" id="updateCenter">
+        <div class="pgh-panel-head"><div><p class="eyebrow">SISTEMA Y VERSIONES</p><h3>🔄 PGH Update Center</h3></div><span class="pgh-online-pill">PGH CORE</span></div>
+        <div class="pgh-status-line"><span>Versión instalada</span><b id="updateVersion">v2.0.0</b></div>
+        <p id="updateLatest" class="muted" style="font-size:10px">Consultá la última versión publicada.</p>
+        <ul class="pgh-release-note" id="updateNotes"><li>BIG UPDATE 2.0</li></ul>
+        <button class="pgh-action" id="updateCheck" style="width:100%">BUSCAR ACTUALIZACIONES</button>
+      </section>
+      <section class="section pgh-panel">
+        <div class="pgh-panel-head"><div><p class="eyebrow">ACCESO RÁPIDO</p><h3>🧭 Más de PGH</h3></div></div>
+        <div class="pgh-quick-grid">
+          <a class="pgh-quick-card" href="#pghDashboard">⌂<b>Inicio</b><small>Dashboard</small></a>
+          <a class="pgh-quick-card" href="#pghStats">📊<b>Estadísticas</b><small>Tu actividad</small></a>
+          <a class="pgh-quick-card" href="#news">📰<b>Novedades</b><small>PGH News</small></a>
+          <a class="pgh-quick-card" href="#settings">⚙️<b>Ajustes</b><small>Personalizá</small></a>
+        </div>
+      </section>
       <section class="section tools-panel">
         <div class="section-heading"><div><p class="eyebrow">PRÓXIMAMENTE</p><h2>Tu espacio PGH</h2></div></div>
         <div class="feature-row"><span class="feature-icon">👤</span><div><b>Cuenta PGH</b><small>Inicio de sesión y perfil sincronizado en preparación.</small></div><span class="tag">EN CAMINO</span></div>
         <div class="feature-row"><span class="feature-icon">🧰</span><div><b>Herramientas gamer</b><small>Accesos y utilidades adaptados al móvil.</small></div><span class="tag">EN CAMINO</span></div>
       </section>
     </main>
-    <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#games"><span>🎮</span>Juegos</a><button id="installButton"><span id="installIcon">＋</span><span id="installLabel">Instalar</span></button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
+    <nav class="bottom-nav" aria-label="Navegación principal"><a class="active" href="#"><span>⌂</span>Inicio</a><a href="#missions"><span>🎯</span>Misiones</a><button id="installButton"><span id="installIcon">＋</span><span id="installLabel">Instalar</span></button><a href="#profileButton"><span>◉</span>Perfil</a></nav>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=9"></script>
+  <script>window.PGH_APP_VERSION="2.0.0";</script>
+  <script src="./bigupdate.js?v=1"></script>
 </body>
 </html>
