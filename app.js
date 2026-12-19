@@ -4,60 +4,65 @@ function notify(message){toast.textContent=message;toast.classList.add('show');c
 document.querySelectorAll('[data-game]').forEach(card=>card.addEventListener('click',()=>notify(card.dataset.game+' estará disponible en PGH Mobile próximamente.')));
 document.getElementById('exploreButton').addEventListener('click',()=>document.getElementById('games').scrollIntoView({behavior:'smooth'}));
 document.getElementById('profileButton').addEventListener('click',()=>notify('El perfil y el inicio de sesión se conectarán en una próxima etapa.'));
-let installPrompt;
+// PGH AUTO UPDATE SYSTEM
+const APP_VERSION='1.01';
+let installPrompt=null,swRegistration=null,updateAvailable=false,isReloading=false;
 const installButton=document.getElementById('installButton');
 const installLabel=document.getElementById('installLabel');
 const installIcon=document.getElementById('installIcon');
-let swRegistration=null;
-let updateAvailable=false;
-let isReloading=false;
 function isInstalledMode(){
  return window.matchMedia('(display-mode: standalone)').matches ||
         window.matchMedia('(display-mode: fullscreen)').matches ||
         window.navigator.standalone===true;
 }
-function refreshInstallControl(){
+function renderUpdateButton(){
  const installed=isInstalledMode();
- installLabel.textContent=installed?(updateAvailable?'Actualizar':'Buscar actualización'):'Instalar';
+ installLabel.textContent=installed?(updateAvailable?'Actualizar ahora':'Buscar actualización'):'Instalar';
  installIcon.textContent=installed?'↻':'＋';
 }
-function notifyUpdateReady(){
- updateAvailable=true;
- refreshInstallControl();
- notify('Actualización de PGH lista. Aplicando cambios…');
- if(swRegistration && swRegistration.waiting) swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+function applyWaitingUpdate(){
+ if(swRegistration&&swRegistration.waiting){
+  swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+  return true;
+ }
+ return false;
 }
-installButton.addEventListener('click',async()=>{
- if(isInstalledMode()){
-  installLabel.textContent='Comprobando…';
-  try{
+async function checkPGHVersion(){
+ try{
+  const response=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});
+  if(!response.ok)return;
+  const remote=await response.json();
+  if(remote.version && remote.version!==APP_VERSION){
+   updateAvailable=true;
+   renderUpdateButton();
+   notify('PGH '+remote.version+' está disponible. Preparando actualización…');
    if(swRegistration){
     await swRegistration.update();
-    if(swRegistration.waiting){swRegistration.waiting.postMessage({type:'SKIP_WAITING'});return;}
+    if(swRegistration.waiting)applyWaitingUpdate();
    }
-   updateAvailable=false;
-   refreshInstallControl();
-   notify('PGH está actualizado.');
-  }catch(error){refreshInstallControl();notify('No se pudo comprobar. Revisá tu conexión.');}
+  }
+ }catch(error){console.info('PGH version check deferred',error);}
+}
+installButton.addEventListener('click',async()=>{
+ if(!isInstalledMode()){
+  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
+  else notify('En Chrome: menú ⋮ → Instalar aplicación.');
   return;
  }
- if(installPrompt){
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt=null;
+ installLabel.textContent='Comprobando…';
+ await checkPGHVersion();
+ if(updateAvailable){
+  if(!applyWaitingUpdate()&&swRegistration){
+   try{await swRegistration.update();if(!applyWaitingUpdate())window.location.reload();}
+   catch(error){notify('No se pudo actualizar. Revisá tu conexión.');renderUpdateButton();}
+  }
  }else{
-  notify('Para instalar: menú ⋮ de Chrome → Instalar aplicación.');
+  renderUpdateButton();
+  notify('PGH Mobile v'+APP_VERSION+' está actualizado.');
  }
 });
-window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();
- installPrompt=event;
- refreshInstallControl();
-});
-window.addEventListener('appinstalled',()=>{
- refreshInstallControl();
- notify('¡PGH Mobile instalado!');
-});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;renderUpdateButton();});
+window.addEventListener('appinstalled',()=>{renderUpdateButton();notify('¡PGH Mobile instalado!');});
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  window.addEventListener('load',async()=>{
   try{
@@ -71,28 +76,28 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
     const worker=swRegistration.installing;
     if(!worker)return;
     worker.addEventListener('statechange',()=>{
-     if(worker.state==='installed' && navigator.serviceWorker.controller){
+     if(worker.state==='installed'&&navigator.serviceWorker.controller){
       updateAvailable=true;
-      refreshInstallControl();
-      if(swRegistration.waiting)swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+      renderUpdateButton();
+      applyWaitingUpdate();
      }
     });
    });
    await swRegistration.update();
-   if(swRegistration.waiting){
-    updateAvailable=true;
-    refreshInstallControl();
-    swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
-   }
-  }catch(error){console.warn('PGH automatic update check failed',error);}
+   if(swRegistration.waiting)applyWaitingUpdate();
+   await checkPGHVersion();
+   renderUpdateButton();
+  }catch(error){console.warn('PGH service worker update check failed',error);}
  });
  document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible' && swRegistration){
-   swRegistration.update().catch(error=>console.warn('PGH update check failed',error));
+  if(document.visibilityState==='visible'){
+   if(swRegistration)swRegistration.update().catch(()=>{});
+   checkPGHVersion();
   }
  });
+ setInterval(()=>{if(document.visibilityState==='visible')checkPGHVersion();},5*60*1000);
 }
-refreshInstallControl();
+renderUpdateButton();
 
  
 // PGH GAME TURBO
