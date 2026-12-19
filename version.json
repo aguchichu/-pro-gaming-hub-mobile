@@ -1,10 +1,11 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "name": "PGH Mobile",
   "release_date": "2026-12-19",
   "notes": [
-    "BIG UPDATE 2.1: navegación por solapas con iconos y secciones separadas",
-    "Inicio reúne bienvenida, noticias y comprobador de actualizaciones",
-    "Configuración ampliada: nombre de la app, tema y preferencias"
+    "BIG UPDATE 2.2: nuevo Explorador de Canales en YouTube y TikTok",
+    "Buscador de creadores con accesos directos a resultados de ambas plataformas",
+    "Categorías gamer y sistema local de canales favoritos",
+    "Los favoritos se guardan en el dispositivo y se pueden quitar cuando quieras"
   ]
 }
