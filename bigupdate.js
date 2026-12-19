@@ -1,7 +1,8 @@
 /* PGH BIG UPDATE 2.0.0 - local-first gamer platform */
 (()=>{
  const $=id=>document.getElementById(id);
- const KEY='pgh_bigupdate_v2';
+ const edition=location.pathname.includes('/social/')?'soc':location.pathname.includes('/soldier/')?'sol':'cla';
+ const KEY='pgh_bigupdate_v2_'+edition;
  const defaults={appName:'PGH Mobile',reduceMotion:false,showToasts:true,name:'Aguchichu',tag:'PRO PLAYER',xp:0,coins:0,level:1,played:0,missions:{},achievements:[],games:[],newsRead:[],theme:'red',dailyClaim:'',sessions:0};
  let data;
  try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){data={...defaults};}
@@ -59,7 +60,7 @@
  if($('musicPlay'))$('musicPlay').onclick=()=>{const audio=$('musicAudio');if(!audio.src){toast('Primero elegí un archivo de música de tu dispositivo.');return;}if(audio.paused)audio.play().catch(()=>toast('No se pudo reproducir el archivo.'));else audio.pause();};
  if($('musicAudio'))$('musicAudio').onplay=()=>{$('musicPlay').textContent='Pausar';};
  if($('musicAudio'))$('musicAudio').onpause=()=>{$('musicPlay').textContent='Reproducir';};
- if($('updateCheck'))$('updateCheck').onclick=async()=>{const btn=$('updateCheck');btn.disabled=true;btn.textContent='COMPROBANDO...';try{const r=await fetch('./version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error();const v=await r.json();$('updateLatest').textContent='Última versión publicada: v'+v.version;$('updateNotes').innerHTML=(v.notes||[]).map(n=>'<li>'+escapeHTML(n)+'</li>').join('');toast('Centro de actualizaciones conectado.');}catch(e){toast('No se pudo consultar. Revisá tu conexión.');}finally{btn.disabled=false;btn.textContent='BUSCAR ACTUALIZACIONES';}};
+ if($('updateCheck'))$('updateCheck').onclick=async()=>{const btn=$('updateCheck');btn.disabled=true;btn.textContent='COMPROBANDO...';try{const r=await fetch((location.pathname.includes('/social/')||location.pathname.includes('/soldier/')?'../':'./')+'version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error();const v=await r.json();$('updateLatest').textContent='Última versión publicada: v'+v.version;$('updateNotes').innerHTML=(v.notes||[]).map(n=>'<li>'+escapeHTML(n)+'</li>').join('');toast('Centro de actualizaciones conectado.');}catch(e){toast('No se pudo consultar. Revisá tu conexión.');}finally{btn.disabled=false;btn.textContent='BUSCAR ACTUALIZACIONES';}};
  const news=[
   ['🚀','PGH 2.0 llega con todo','Nueva experiencia gamer: perfil, misiones, logros y biblioteca personal.','ACTUALIZACIÓN'],
   ['🎮','Tu biblioteca, tus reglas','Ahora podés sumar juegos personalizados y tenerlos organizados en un solo lugar.','BIBLIOTECA'],
@@ -147,7 +148,7 @@
   const section=document.createElement('section');section.id='community';section.className='section pgh-panel pgh-section-anchor';
   section.innerHTML='<div class="pgh-panel-head"><div><p class="eyebrow">CREADORES Y COMUNIDAD</p><h3>🌐 Explorador de canales</h3></div><span class="pgh-online-pill">YOUTUBE + TIKTOK</span></div><p class="pgh-community-intro">Encontrá creadores, explorá contenido gamer y guardá tus canales favoritos.</p><div class="pgh-community-search"><input id="pghCreatorQuery" class="pgh-input" maxlength="80" placeholder="Buscar canal o creador..." aria-label="Buscar canal o creador"><div class="pgh-community-actions"><button class="pgh-action" id="pghSearchYT">▶ Buscar en YouTube</button><button class="pgh-action" id="pghSearchTT">♪ Buscar en TikTok</button></div></div><div class="pgh-community-block"><p class="eyebrow">EXPLORAR POR CATEGORÍA</p><div class="pgh-category-grid">'+['Minecraft','Roblox','Gaming','Humor y memes','Tutoriales','Shorts'].map((c,i)=>'<button type="button" data-pgh-category="'+c+'">'+['⛏️','🧱','🎮','😂','💡','📱'][i]+' '+c+'</button>').join('')+'</div></div><div class="pgh-community-block"><div class="pgh-panel-head"><div><p class="eyebrow">TU COLECCIÓN</p><h3>⭐ Canales favoritos</h3></div><small id="pghFavoriteCount">0 GUARDADOS</small></div><form id="pghFavoriteForm" class="pgh-form"><input id="pghFavoriteName" class="pgh-input" maxlength="40" placeholder="Nombre del canal" required><input id="pghFavoriteUrl" class="pgh-input" type="url" placeholder="URL del canal de YouTube o TikTok" required><button class="pgh-action">＋ GUARDAR CANAL</button></form><div id="pghFavoriteList" class="pgh-favorite-list"></div></div><p class="pgh-community-note">Las búsquedas muestran resultados directamente en YouTube o TikTok. Los favoritos se guardan solo en este dispositivo. PGH no publica ni accede a cuentas sociales.</p>';
   main.appendChild(section);
-  const KEY='pgh_community_favorites_v1';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
+  const KEY='pgh_community_favorites_v1_'+edition;let favorites=[];try{favorites=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
   const query=$('pghCreatorQuery');
   function search(platform,term){const q=(term||query.value||'').trim();if(!q){toast('Escribí qué canal querés encontrar.');query.focus();return;}const url=platform==='youtube'?'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIQAg%253D%253D':'https://www.tiktok.com/search/user?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer');}
   $('pghSearchYT').onclick=()=>search('youtube');$('pghSearchTT').onclick=()=>search('tiktok');
