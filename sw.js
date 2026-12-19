@@ -1,5 +1,5 @@
-const CACHE='pgh-mobile-v8';
-const CORE=['./','./index.html','./styles.css?v=8','./app.js?v=8','./manifest.webmanifest','./icon.svg','./version.json'];
+const CACHE='pgh-mobile-v9';
+const CORE=['./','./index.html','./styles.css?v=9','./app.js?v=9','./manifest.webmanifest','./icon.svg','./version.json','./bigupdate.css?v=1','./bigupdate.js?v=1'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
