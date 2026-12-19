@@ -26,3 +26,36 @@
 .turbo-check{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #ffffff10;color:#c6c6ce;font-size:10px;line-height:1.4}
 .turbo-check input{accent-color:#ed4b55;width:15px;height:15px;flex:none}
 .turbo-note{font-size:8px;color:#858590;line-height:1.55;margin:12px 0 0}
+
+/* PGH Turbo layout repair v4 */
+#gameTurbo{display:block!important;padding:18px!important;margin:22px 0 30px!important;background:linear-gradient(155deg,#1b1118 0%,#111116 72%)!important;border:1px solid #49252d!important;border-radius:18px!important;overflow:hidden!important;color:#f7f7fb!important}
+#gameTurbo *{box-sizing:border-box}
+#gameTurbo .section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 12px!important}
+#gameTurbo .section-heading h2{font-size:22px!important;line-height:1.2!important;margin:0!important}
+#gameTurbo .eyebrow{font-size:10px!important;line-height:1.3!important;letter-spacing:2px!important;margin:0 0 7px!important}
+#gameTurbo .turbo-live{font-size:9px!important;white-space:nowrap!important;border:1px solid #73343c!important;border-radius:30px!important;padding:6px 9px!important;color:#ff8585!important}
+#gameTurbo .turbo-intro{font-size:13px!important;line-height:1.5!important;color:#aaaab5!important;margin:0 0 18px!important}
+#gameTurbo .turbo-label{display:block!important;font-size:10px!important;line-height:1.3!important;letter-spacing:1.4px!important;color:#ff7777!important;font-weight:800!important;margin:17px 0 9px!important}
+#gameTurbo .turbo-games{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0 0 14px!important}
+#gameTurbo .turbo-game,#gameTurbo .turbo-preset,#gameTurbo .turbo-reset{appearance:none!important;min-width:0!important;border:1px solid #34343e!important;background:#1b1b23!important;color:#d1d1da!important;border-radius:10px!important;padding:11px 5px!important;font-family:inherit!important;font-size:11px!important;line-height:1.25!important;font-weight:700!important;white-space:normal!important}
+#gameTurbo .turbo-game.selected,#gameTurbo .turbo-preset.selected{background:#401b24!important;border-color:#e34b58!important;color:#fff!important}
+#gameTurbo .turbo-timer-card{display:block!important;padding:16px 13px!important;background:#0b0b10!important;border:1px solid #353039!important;border-radius:14px!important;text-align:center!important}
+#gameTurbo .turbo-timer-top{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;color:#a5a5af!important;font-size:9px!important;line-height:1.3!important;letter-spacing:1px!important;font-weight:800!important}
+#gameTurbo #turboState{color:#ff7777!important;white-space:nowrap!important}
+#gameTurbo #turboClock{display:block!important;font-size:46px!important;line-height:1.1!important;letter-spacing:-2px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important;margin:12px 0!important}
+#gameTurbo .turbo-presets{display:flex!important;justify-content:center!important;gap:7px!important}
+#gameTurbo .turbo-preset{padding:8px 13px!important;font-size:10px!important}
+#gameTurbo .turbo-actions{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin-top:14px!important}
+#gameTurbo .turbo-actions .primary{min-width:0!important;padding:12px 15px!important;font-size:11px!important;border-radius:10px!important}
+#gameTurbo .turbo-reset{padding:12px 14px!important}
+#gameTurbo .wake-button{appearance:none!important;width:100%!important;display:flex!important;align-items:center!important;gap:11px!important;text-align:left!important;background:#1b1b23!important;border:1px solid #34343e!important;border-radius:12px!important;color:#fff!important;padding:13px!important;margin-top:10px!important;font-family:inherit!important}
+#gameTurbo .wake-button>span:first-child{font-size:20px!important;flex:none!important}
+#gameTurbo .wake-button>span:nth-child(2){flex:1!important;min-width:0!important}
+#gameTurbo .wake-button b,#gameTurbo .wake-button small{display:block!important}
+#gameTurbo .wake-button b{font-size:11px!important;line-height:1.35!important}
+#gameTurbo .wake-button small{font-size:9px!important;line-height:1.4!important;color:#a5a5af!important;margin-top:4px!important}
+#gameTurbo .wake-switch{font-size:9px!important;font-weight:900!important;color:#ff7777!important}
+#gameTurbo .turbo-check{display:flex!important;align-items:flex-start!important;gap:9px!important;padding:10px 0!important;border-top:1px solid #ffffff12!important;color:#d0d0d8!important;font-size:11px!important;line-height:1.45!important}
+#gameTurbo .turbo-check input{appearance:auto!important;accent-color:#ed4b55!important;width:16px!important;height:16px!important;flex:none!important;margin:0!important}
+#gameTurbo .turbo-note{font-size:9px!important;line-height:1.55!important;color:#92929e!important;margin:13px 0 0!important}
+@media(max-width:380px){#gameTurbo{padding:14px!important}#gameTurbo .section-heading h2{font-size:19px!important}#gameTurbo .turbo-game{font-size:10px!important}#gameTurbo .turbo-actions .primary{padding:11px 10px!important}}
