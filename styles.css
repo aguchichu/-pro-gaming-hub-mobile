@@ -59,3 +59,20 @@
 #gameTurbo .turbo-check input{appearance:auto!important;accent-color:#ed4b55!important;width:16px!important;height:16px!important;flex:none!important;margin:0!important}
 #gameTurbo .turbo-note{font-size:9px!important;line-height:1.55!important;color:#92929e!important;margin:13px 0 0!important}
 @media(max-width:380px){#gameTurbo{padding:14px!important}#gameTurbo .section-heading h2{font-size:19px!important}#gameTurbo .turbo-game{font-size:10px!important}#gameTurbo .turbo-actions .primary{padding:11px 10px!important}}
+
+
+/* PGH startup loading screen v1.02 */
+.loading-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#301016 0%,#100b10 42%,#07070a 78%);opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.loading-screen.loading-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loading-content{width:min(100%,340px);text-align:center}
+.loading-mark{width:68px;height:68px;margin:0 auto 22px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#ff555f,#9e1024);box-shadow:0 0 38px #f0444455;color:#fff;font-size:25px;font-weight:900;letter-spacing:-1px}
+.loading-content h1{margin:0;color:#f7f7fb;font-size:clamp(22px,7vw,29px);font-weight:900;letter-spacing:1px}
+.loading-content h1 span{color:#ff4b58}
+.loading-subtitle{margin:9px 0 34px;color:#858590;font-size:9px;font-weight:800;letter-spacing:3px}
+.loading-blocks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 auto 13px}
+.loading-blocks i{height:13px;border-radius:3px;background:#572027;border:1px solid #7e303b;box-shadow:inset 0 0 7px #0008;transition:background .18s ease,box-shadow .18s ease}
+.loading-blocks i.filled{background:#37e878;border-color:#79ffa7;box-shadow:0 0 12px #2bdf7255}
+.loading-caption{display:flex;justify-content:space-between;gap:10px;color:#a6a6b0;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.loading-caption b{color:#fff;font-variant-numeric:tabular-nums}
+.loading-footer{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));color:#555560;font-size:8px;font-weight:700;letter-spacing:2px}
+@media(prefers-reduced-motion:reduce){.loading-screen,.loading-blocks i{transition:none}}
