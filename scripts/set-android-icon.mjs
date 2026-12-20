@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = process.cwd();
-const svgPath = path.join(root, "icon.svg");
+const svgPath = path.join(root, "www", "icon.svg");
 const svg = await fs.readFile(svgPath);
 const androidRes = path.join(root, "android", "app", "src", "main", "res");
 
