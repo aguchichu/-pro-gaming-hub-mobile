@@ -18,11 +18,14 @@ const densities = {
 for (const [folder, size] of Object.entries(densities)) {
   const dir = path.join(androidRes, folder);
   await fs.mkdir(dir, { recursive: true });
-  await sharp(svg).resize(size, size, { fit: "contain" }).png().toFile(path.join(dir, "ic_launcher.png"));
+  const png = await sharp(svg).resize(size, size, { fit: "contain" }).png().toBuffer();
+  await fs.writeFile(path.join(dir, "ic_launcher.png"), png);
+  await fs.writeFile(path.join(dir, "ic_launcher_round.png"), png);
 }
 
-// Use the branded PNG launcher icon instead of the generated placeholder adaptive icon.
-const adaptive = path.join(androidRes, "mipmap-anydpi-v26", "ic_launcher.xml");
-await fs.rm(adaptive, { force: true });
+// Remove adaptive placeholders so Android uses the branded PNGs for both icon variants.
+for (const name of ["ic_launcher.xml", "ic_launcher_round.xml"]) {
+  await fs.rm(path.join(androidRes, "mipmap-anydpi-v26", name), { force: true });
+}
 
-console.log("PGHM launcher icon installed in Android resources.");
+console.log("PGHM branded launcher and round icons installed in Android resources.");
