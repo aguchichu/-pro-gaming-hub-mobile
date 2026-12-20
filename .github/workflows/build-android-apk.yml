@@ -49,7 +49,7 @@ jobs:
         env:
           PGH_EDITION: ${{ matrix.edition }}
       - name: Configure unique Android application identity
-        run: node -e "const fs=require('fs'); fs.writeFileSync('capacitor.config.json', JSON.stringify({appId: process.env.PGH_APP_ID, appName: process.env.PGH_APP_NAME, webDir:'www', server:{androidScheme:'https'}}, null, 2));"
+        run: node scripts/configure-android.mjs
         env:
           PGH_APP_ID: ${{ matrix.app_id }}
           PGH_APP_NAME: ${{ matrix.app_name }}
