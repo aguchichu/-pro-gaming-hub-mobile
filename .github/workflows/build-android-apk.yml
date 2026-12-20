@@ -4,7 +4,7 @@ on:
     branches: [pghm-android-apk, main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     name: Build PGHM ${{ matrix.label }} APK
@@ -18,18 +18,26 @@ jobs:
             label: Classic
             app_id: com.aguchichu.pghmclassic
             app_name: PGHM Classic
+            release_tag: pghm-android-classic-v3.3.0
+            apk_name: PGHM-Classic-Android-v3.3.0.apk
           - edition: social
             label: Social
             app_id: com.aguchichu.pghmsocial
             app_name: PGHM Social
+            release_tag: pghm-android-social-v3.3.0
+            apk_name: PGHM-Social-Android-v3.3.0.apk
           - edition: soldier
             label: Soldier
             app_id: com.aguchichu.pghmsoldier
             app_name: PGHM Soldier
+            release_tag: pghm-android-soldier-v3.3.0
+            apk_name: PGHM-Soldier-Android-v3.3.0.apk
           - edition: pre
             label: Premium
             app_id: com.aguchichu.pghmpre
             app_name: PGHPRE
+            release_tag: pghm-android-premium-v3.3.0
+            apk_name: PGHPRE-Premium-Android-v3.3.0.apk
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -59,15 +67,19 @@ jobs:
         run: npx cap sync android
       - name: Apply edition launcher icon
         run: node scripts/set-android-icon.mjs
-      - name: Build debug APK
+      - name: Build Android APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
-      - name: Upload edition APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: PGH-${{ matrix.edition }}-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
+      - name: Publish APK as GitHub Release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ matrix.release_tag }}
+          APK_NAME: ${{ matrix.apk_name }}
+          EDITION: ${{ matrix.label }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "./$APK_NAME"
+          gh release create "$RELEASE_TAG" "./$APK_NAME" \
+            --title "PGHM $EDITION v3.3.0 para Android" \
+            --notes "APK oficial de PGHM $EDITION. Android. Descargá, abrí el archivo y confirmá la instalación en tu dispositivo."
