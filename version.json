@@ -1,11 +1,11 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "name": "PRO GAMING HUB Mobile Editions",
-  "release_date": "2026-12-19",
+  "release_date": "2026-12-20",
   "notes": [
-    "PRO AI integrado en las tres ediciones con chat y soporte local de PGHM.",
-    "Selector de motor preferido: GPT principal o Gemini alternativo, preparado para conectar un backend seguro.",
-    "Historial de chat guardado localmente por edición; no se envían mensajes a proveedores mientras no exista conexión configurada.",
-    "PGHMcla, PGHMsoc y PGHMsol mantienen la misma base de funciones y personalidades visuales."
+    "BIG UPDATE 30: Game Launcher con accesos directos, juegos personalizados, favoritos, búsqueda, filtros y recientes.",
+    "PRO Tips: consejos por juego, búsqueda, filtros, consejo diario y aleatorio, favoritos, marcar como probado y copiar.",
+    "Las preferencias del BIG UPDATE 30 se guardan localmente por edición.",
+    "Se conserva el progreso y los datos existentes de PGHM."
   ]
 }
