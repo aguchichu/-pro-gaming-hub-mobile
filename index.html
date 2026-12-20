@@ -9,7 +9,7 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css?v=9">
   <link rel="stylesheet" href="./bigupdate.css?v=3">
-  <link rel="stylesheet" href="./pro-ai.css?v=1">
+  <link rel="stylesheet" href="./pro-ai.css?v=1">\n  <link rel="stylesheet" href="./onboarding.css?v=1">
   <title>PGHMcla | PRO GAMING HUB Classic</title>
 </head>
 <body>
@@ -25,7 +25,39 @@
     </div>
     <div class="loading-footer">POWERED BY PRO GAMING HUB</div>
   </div>
-  <div class="app-shell">
+
+  <section class="pgh-onboarding" id="pghOnboarding" aria-hidden="true" aria-label="Bienvenida a PGHM">
+    <div class="pgh-onboarding-card">
+      <div class="pgh-onboarding-brand"><div class="pgh-onboarding-logo">PGH</div><div><b>PRO GAMING HUB</b><small>MOBILE EXPERIENCE</small></div></div>
+      <div class="pgh-onboarding-progress" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+      <div data-onboard-page>
+        <span class="pgh-onboarding-kicker">TU NUEVO PUNTO DE PARTIDA</span>
+        <h2>El mundo gamer,<br><span>en un solo lugar.</span></h2>
+        <p class="pgh-onboarding-copy">Bienvenido a PGHM. Tu espacio para organizar juegos, seguir tu progreso y preparar cada sesión.</p>
+        <div class="pgh-onboarding-art"><div class="pgh-onboarding-orb">PGH</div></div>
+      </div>
+      <div data-onboard-page hidden>
+        <span class="pgh-onboarding-kicker">PERSONALIZÁ TU EXPERIENCIA</span>
+        <h2>¿Qué jugás<br><span>más seguido?</span></h2>
+        <p class="pgh-onboarding-copy">Elegí tu favorito. PGHM lo guardará como preferencia inicial, y podés cambiarlo después.</p>
+        <div class="pgh-onboard-choices">
+          <button class="pgh-onboard-choice" data-onboard-game="Minecraft" aria-pressed="true"><span>⛏️</span>Minecraft</button>
+          <button class="pgh-onboard-choice" data-onboard-game="Roblox" aria-pressed="false"><span>◈</span>Roblox</button>
+          <button class="pgh-onboard-choice" data-onboard-game="Fortnite" aria-pressed="false"><span>⚡</span>Fortnite</button>
+          <button class="pgh-onboard-choice" data-onboard-game="Otros" aria-pressed="false"><span>🎮</span>Otros juegos</button>
+        </div>
+      </div>
+      <div data-onboard-page hidden>
+        <span class="pgh-onboarding-kicker">CONFIGURACIÓN COMPLETADA</span>
+        <h2>Tu hub está<br><span>preparado.</span></h2>
+        <p class="pgh-onboarding-copy">Ya podés explorar tu biblioteca, personalizar tu perfil y descubrir las herramientas de PGHM.</p>
+        <div class="pgh-onboarding-art"><div class="pgh-onboarding-orb">GO!</div></div>
+        <p class="pgh-onboarding-note">No hace falta crear una cuenta para empezar. Tus preferencias iniciales quedan guardadas en este dispositivo.</p>
+      </div>
+      <div class="pgh-onboarding-actions"><button id="pghOnboardSkip" type="button">SALTAR</button><button id="pghOnboardBack" type="button" hidden>ATRÁS</button><button class="pgh-onboard-primary" id="pghOnboardNext" type="button">CONTINUAR</button></div>
+    </div>
+  </section>
+\n  <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="PRO GAMING HUB inicio"><span class="brand-mark">🕶️</span><span>PGHMcla <b>CLASSIC</b><small>GAMING EDITION</small></span></a>
       <button class="avatar" id="profileButton" aria-label="Perfil">AG</button>
@@ -168,6 +200,6 @@
   <script src="./app.js?v=9"></script>
   <script>window.PGH_APP_VERSION="3.2.0";</script>
   <script src="./bigupdate.js?v=3"></script>
-  <script src="./pro-ai.js?v=1"></script>
+  <script src="./pro-ai.js?v=1"></script>\n  <script src="./onboarding.js?v=1"></script>
 </body>
 </html>
