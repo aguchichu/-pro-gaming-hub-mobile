@@ -1,0 +1,29 @@
+/* PGHM first-run welcome experience */
+.pgh-onboarding{position:fixed;inset:0;z-index:10001;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 18%,#48151e 0%,#170d13 42%,#07070a 100%);color:#fff;overflow:auto}
+.pgh-onboarding.is-open{display:grid;animation:pghOnboardIn .35s ease both}
+.pgh-onboarding-card{width:min(100%,430px);padding:26px 22px 20px;border:1px solid #69303a;border-radius:24px;background:linear-gradient(155deg,#1c151b,#101015 65%);box-shadow:0 24px 90px #000b}
+.pgh-onboarding-brand{display:flex;align-items:center;gap:11px;margin-bottom:26px}
+.pgh-onboarding-logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#ff5b63,#a50e25);font-size:17px;font-weight:1000;box-shadow:0 0 28px #ed334755}
+.pgh-onboarding-brand b{display:block;font-size:13px;letter-spacing:1px}.pgh-onboarding-brand small{display:block;margin-top:4px;color:#a7a0aa;font-size:8px;letter-spacing:2px}
+.pgh-onboarding-kicker{color:#ff737c;font-size:9px;font-weight:900;letter-spacing:2px}
+.pgh-onboarding h2{font-size:clamp(28px,8vw,38px);line-height:1.06;letter-spacing:-1.6px;margin:12px 0}
+.pgh-onboarding h2 span{color:#ff525e}
+.pgh-onboarding-copy{color:#aaa6b0;font-size:12px;line-height:1.65;margin:0 0 22px}
+.pgh-onboarding-art{height:132px;display:grid;place-items:center;position:relative;margin:8px 0 22px;overflow:hidden;border:1px solid #47232b;border-radius:17px;background:radial-gradient(circle at center,#70202d55,transparent 62%),#0c0b10}
+.pgh-onboarding-orb{width:82px;height:82px;display:grid;place-items:center;border:1px solid #ff7880;border-radius:24px;background:linear-gradient(145deg,#ff555f,#971326);font-size:24px;font-weight:1000;box-shadow:0 0 45px #ed334766;animation:pghOrbFloat 3s ease-in-out infinite}
+.pgh-onboarding-art:before,.pgh-onboarding-art:after{content:"";position:absolute;width:180px;height:1px;background:linear-gradient(90deg,transparent,#ff6975,transparent);transform:rotate(25deg);opacity:.6}
+.pgh-onboarding-art:after{transform:rotate(-25deg)}
+.pgh-onboarding-actions{display:flex;gap:9px;margin-top:20px}
+.pgh-onboarding-actions button{flex:1;min-height:46px;border-radius:12px;border:1px solid #3a3038;background:#201a22;color:#fff;font-weight:800;font-size:11px}
+.pgh-onboarding-actions .pgh-onboard-primary{border:0;background:linear-gradient(100deg,#ff535e,#bd1e35);box-shadow:0 8px 25px #d52b3b33}
+.pgh-onboarding-progress{display:flex;gap:6px;margin:0 0 22px}
+.pgh-onboarding-progress i{height:4px;flex:1;border-radius:9px;background:#3b3038}
+.pgh-onboarding-progress i.active{background:#ff5965;box-shadow:0 0 10px #ff596566}
+.pgh-onboard-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.pgh-onboard-choice{min-height:58px;padding:12px;border:1px solid #39313b;border-radius:12px;background:#17151c;color:#e9e6ed;text-align:left;font-weight:800;font-size:11px}
+.pgh-onboard-choice span{display:block;font-size:19px;margin-bottom:5px}
+.pgh-onboard-choice[aria-pressed="true"]{border-color:#ff5965;background:#3a1821;box-shadow:inset 0 0 0 1px #ff596533}
+.pgh-onboarding-note{color:#797681;font-size:9px;line-height:1.5;margin-top:14px}
+@keyframes pghOnboardIn{from{opacity:0}to{opacity:1}}
+@keyframes pghOrbFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.pgh-onboarding.is-open,.pgh-onboarding-orb{animation:none}}
