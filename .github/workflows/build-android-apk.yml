@@ -1,60 +1,73 @@
-name: Build PGHM Android APK
-
+name: Build PGHM 4 Android APKs
 on:
   push:
-    branches:
-      - pghm-android-apk
-      - main
+    branches: [pghm-android-apk, main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build:
-    name: Compile PGHM Android APK
+    name: Build PGHM ${{ matrix.label }} APK
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: classic
+            label: Classic
+            app_id: com.aguchichu.pghmclassic
+            app_name: PGHM Classic
+          - edition: social
+            label: Social
+            app_id: com.aguchichu.pghmsocial
+            app_name: PGHM Social
+          - edition: soldier
+            label: Soldier
+            app_id: com.aguchichu.pghmsoldier
+            app_name: PGHM Soldier
+          - edition: pre
+            label: Premium
+            app_id: com.aguchichu.pghmpre
+            app_name: PGHPRE
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-
       - name: Install Capacitor dependencies
         run: npm install
-
-      - name: Prepare web app
+      - name: Prepare edition web app
         run: npm run build:web
-
+        env:
+          PGH_EDITION: ${{ matrix.edition }}
+      - name: Configure unique Android application identity
+        run: node -e "const fs=require('fs'); fs.writeFileSync('capacitor.config.json', JSON.stringify({appId: process.env.PGH_APP_ID, appName: process.env.PGH_APP_NAME, webDir:'www', server:{androidScheme:'https'}}, null, 2));"
+        env:
+          PGH_APP_ID: ${{ matrix.app_id }}
+          PGH_APP_NAME: ${{ matrix.app_name }}
       - name: Generate Android project
         run: npx cap add android
-
-      - name: Sync PGHM into Android
+      - name: Sync edition into Android
         run: npx cap sync android
-
-      - name: Apply official PGHM launcher icon
+      - name: Apply edition launcher icon
         run: node scripts/set-android-icon.mjs
-
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
-
-      - name: Upload APK
+      - name: Upload edition APK
         uses: actions/upload-artifact@v4
         with:
-          name: PGHMcla-Android-APK
+          name: PGH-${{ matrix.edition }}-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
